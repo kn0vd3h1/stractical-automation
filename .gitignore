@@ -1,0 +1,27 @@
+test-results
+
+# IntelliJ project files
+.idea
+*.iws
+*.iml
+*.ipr
+
+# build files
+build
+target
+classes
+.vertx
+**/generated
+**/asciidoc
+pdf-report
+
+# eclipse
+.classpath
+.project
+.settings/
+
+# visual studio
+.vscode/
+
+# log
+*.log.*

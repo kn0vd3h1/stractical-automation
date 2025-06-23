@@ -1,0 +1,81 @@
+18:04:44.026 [ApplicationImpl pooled thread 71] INFO  c.b.l.BrowserStackRunExtension - cucumber java
+18:04:44.030 [ApplicationImpl pooled thread 71] INFO  com.browserstack.utils.Helpers - null
+18:04:44.032 [ApplicationImpl pooled thread 71] INFO  c.b.l.BrowserStackRunExtension - Agent path: null
+18:13:17.480 [ApplicationImpl pooled thread 76] INFO  c.b.l.BrowserStackRunExtension - cucumber java
+18:13:17.480 [ApplicationImpl pooled thread 76] INFO  com.browserstack.utils.Helpers - null
+18:13:17.482 [ApplicationImpl pooled thread 76] INFO  c.b.l.BrowserStackRunExtension - Agent path: null
+08:57:53.878 [ApplicationImpl pooled thread 3] INFO  c.b.l.BrowserStackRunExtension - cucumber java
+08:57:53.881 [ApplicationImpl pooled thread 3] INFO  com.browserstack.utils.Helpers - null
+08:57:53.885 [ApplicationImpl pooled thread 3] INFO  c.b.l.BrowserStackRunExtension - Agent path: null
+09:07:57.242 [ApplicationImpl pooled thread 25] INFO  c.b.l.BrowserStackRunExtension - maven
+09:07:57.243 [ApplicationImpl pooled thread 25] INFO  com.browserstack.utils.Helpers - null
+09:09:11.618 [ApplicationImpl pooled thread 18] INFO  c.b.l.BrowserStackRunExtension - cucumber java
+09:09:11.619 [ApplicationImpl pooled thread 18] INFO  com.browserstack.utils.Helpers - null
+09:09:11.622 [ApplicationImpl pooled thread 18] INFO  c.b.l.BrowserStackRunExtension - Agent path: null
+09:13:44.072 [ApplicationImpl pooled thread 32] INFO  c.b.l.BrowserStackRunExtension - junit
+09:13:44.073 [ApplicationImpl pooled thread 32] INFO  com.browserstack.utils.Helpers - null
+09:13:44.073 [ApplicationImpl pooled thread 32] INFO  c.b.l.BrowserStackRunExtension - Agent path: null
+09:21:03.614 [ApplicationImpl pooled thread 20] INFO  c.b.l.BrowserStackRunExtension - junit
+09:21:03.615 [ApplicationImpl pooled thread 20] INFO  com.browserstack.utils.Helpers - null
+09:21:03.616 [ApplicationImpl pooled thread 20] INFO  c.b.l.BrowserStackRunExtension - Agent path: null
+11:10:47.498 [ApplicationImpl pooled thread 70] INFO  c.b.l.BrowserStackRunExtension - junit
+11:10:47.499 [ApplicationImpl pooled thread 70] INFO  com.browserstack.utils.Helpers - null
+11:10:47.500 [ApplicationImpl pooled thread 70] INFO  c.b.l.BrowserStackRunExtension - Agent path: null
+11:11:39.156 [ApplicationImpl pooled thread 77] INFO  c.b.l.BrowserStackRunExtension - maven
+11:11:39.156 [ApplicationImpl pooled thread 77] INFO  com.browserstack.utils.Helpers - null
+11:11:56.081 [ApplicationImpl pooled thread 70] INFO  c.b.l.BrowserStackRunExtension - maven
+11:11:56.082 [ApplicationImpl pooled thread 70] INFO  com.browserstack.utils.Helpers - null
+11:12:42.724 [ApplicationImpl pooled thread 70] INFO  c.b.l.BrowserStackRunExtension - maven
+11:12:42.724 [ApplicationImpl pooled thread 70] INFO  com.browserstack.utils.Helpers - null
+11:15:05.523 [ApplicationImpl pooled thread 108] INFO  c.b.l.BrowserStackRunExtension - junit
+11:15:05.524 [ApplicationImpl pooled thread 108] INFO  com.browserstack.utils.Helpers - null
+11:15:05.525 [ApplicationImpl pooled thread 108] INFO  c.b.l.BrowserStackRunExtension - Agent path: null
+17:16:52.372 [ApplicationImpl pooled thread 21] INFO  c.b.l.BrowserStackRunExtension - junit
+17:16:52.374 [ApplicationImpl pooled thread 21] INFO  com.browserstack.utils.Helpers - null
+17:16:52.375 [ApplicationImpl pooled thread 21] INFO  c.b.l.BrowserStackRunExtension - Agent path: null
+17:35:42.996 [ApplicationImpl pooled thread 47] INFO  c.b.l.BrowserStackRunExtension - cucumber java
+17:35:42.997 [ApplicationImpl pooled thread 47] INFO  com.browserstack.utils.Helpers - null
+17:35:42.999 [ApplicationImpl pooled thread 47] INFO  c.b.l.BrowserStackRunExtension - Agent path: null
+17:53:25.260 [ApplicationImpl pooled thread 75] INFO  c.b.l.BrowserStackRunExtension - junit
+17:53:25.261 [ApplicationImpl pooled thread 75] INFO  com.browserstack.utils.Helpers - null
+17:53:25.263 [ApplicationImpl pooled thread 75] INFO  c.b.l.BrowserStackRunExtension - Agent path: null
+18:04:04.133 [ApplicationImpl pooled thread 121] INFO  c.b.l.BrowserStackRunExtension - maven
+18:04:04.133 [ApplicationImpl pooled thread 121] INFO  com.browserstack.utils.Helpers - null
+18:05:31.321 [ApplicationImpl pooled thread 119] INFO  c.b.l.BrowserStackRunExtension - maven
+18:05:31.321 [ApplicationImpl pooled thread 119] INFO  com.browserstack.utils.Helpers - null
+18:05:47.382 [ApplicationImpl pooled thread 99] INFO  c.b.l.BrowserStackRunExtension - maven
+18:05:47.382 [ApplicationImpl pooled thread 99] INFO  com.browserstack.utils.Helpers - null
+18:06:18.433 [AWT-EventQueue-0] INFO  c.b.actions.EnableBrowserStack - Setting enable browserstack run update
+18:06:18.443 [AWT-EventQueue-0] INFO  c.b.actions.DisableBrowserStack - Setting disable browserstack run update
+18:06:43.441 [ApplicationImpl pooled thread 119] INFO  c.b.l.BrowserStackRunExtension - maven
+18:06:43.441 [ApplicationImpl pooled thread 119] INFO  com.browserstack.utils.Helpers - null
+18:07:03.818 [ApplicationImpl pooled thread 122] INFO  c.b.l.BrowserStackRunExtension - maven
+18:07:03.819 [ApplicationImpl pooled thread 122] INFO  com.browserstack.utils.Helpers - null
+18:08:31.831 [ApplicationImpl pooled thread 116] INFO  c.b.l.BrowserStackRunExtension - maven
+18:08:31.831 [ApplicationImpl pooled thread 116] INFO  com.browserstack.utils.Helpers - null
+18:08:45.608 [ApplicationImpl pooled thread 125] INFO  c.b.l.BrowserStackRunExtension - maven
+18:08:45.609 [ApplicationImpl pooled thread 125] INFO  com.browserstack.utils.Helpers - null
+18:14:48.605 [ApplicationImpl pooled thread 135] INFO  c.b.l.BrowserStackRunExtension - maven
+18:14:48.606 [ApplicationImpl pooled thread 135] INFO  com.browserstack.utils.Helpers - null
+18:16:04.696 [ApplicationImpl pooled thread 140] INFO  c.b.l.BrowserStackRunExtension - maven
+18:16:04.697 [ApplicationImpl pooled thread 140] INFO  com.browserstack.utils.Helpers - null
+18:17:12.860 [ApplicationImpl pooled thread 155] INFO  c.b.l.BrowserStackRunExtension - maven
+18:17:12.860 [ApplicationImpl pooled thread 155] INFO  com.browserstack.utils.Helpers - null
+18:59:07.338 [ApplicationImpl pooled thread 49] INFO  c.b.l.BrowserStackRunExtension - maven
+18:59:07.340 [ApplicationImpl pooled thread 49] INFO  com.browserstack.utils.Helpers - null
+18:59:21.180 [ApplicationImpl pooled thread 66] INFO  c.b.l.BrowserStackRunExtension - maven
+18:59:21.181 [ApplicationImpl pooled thread 66] INFO  com.browserstack.utils.Helpers - null
+19:00:25.007 [ApplicationImpl pooled thread 50] INFO  c.b.l.BrowserStackRunExtension - maven
+19:00:25.008 [ApplicationImpl pooled thread 50] INFO  com.browserstack.utils.Helpers - null
+19:08:34.158 [ApplicationImpl pooled thread 78] INFO  c.b.l.BrowserStackRunExtension - maven
+19:08:34.159 [ApplicationImpl pooled thread 78] INFO  com.browserstack.utils.Helpers - null
+19:10:45.662 [ApplicationImpl pooled thread 68] INFO  c.b.l.BrowserStackRunExtension - maven
+19:10:45.662 [ApplicationImpl pooled thread 68] INFO  com.browserstack.utils.Helpers - null
+19:11:07.265 [ApplicationImpl pooled thread 68] INFO  c.b.l.BrowserStackRunExtension - maven
+19:11:07.265 [ApplicationImpl pooled thread 68] INFO  com.browserstack.utils.Helpers - null
+19:12:57.934 [ApplicationImpl pooled thread 71] INFO  c.b.l.BrowserStackRunExtension - junit
+19:12:57.935 [ApplicationImpl pooled thread 71] INFO  com.browserstack.utils.Helpers - null
+19:12:57.935 [ApplicationImpl pooled thread 71] INFO  c.b.l.BrowserStackRunExtension - Agent path: null
+19:14:56.918 [ApplicationImpl pooled thread 94] INFO  c.b.l.BrowserStackRunExtension - cucumber java
+19:14:56.919 [ApplicationImpl pooled thread 94] INFO  com.browserstack.utils.Helpers - null
+19:14:56.921 [ApplicationImpl pooled thread 94] INFO  c.b.l.BrowserStackRunExtension - Agent path: null
