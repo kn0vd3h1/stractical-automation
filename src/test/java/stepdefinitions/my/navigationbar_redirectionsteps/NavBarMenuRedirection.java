@@ -3,13 +3,13 @@ package stepdefinitions.my.navigationbar_redirectionsteps;
 import enums.DeploymentType;
 import enums.DisplayType;
 import globalmanagers.GlobalManager;
-import org.junit.rules.Timeout;
+// import org.testng.rules.Timeout; // <-- IMPORT YANG SALAH, DIHAPUS
 import org.springframework.beans.factory.annotation.Autowired;
 import pageobjects.my.MYHomePage;
 import pageobjects.ph.PHHomePage;
 import pageobjects.ph.PrivacyPage;
 import stepdefinitions.base.AbstractSteps;
-import io.cucumber.java.PendingException;
+// import io.cucumber.java.PendingException; // <-- SISA DARI JUNIT, DIHAPUS
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -21,8 +21,8 @@ import utils.SeleniumUtil;
 
 import java.util.concurrent.TimeUnit;
 
-import static org.junit.Assert.*;
-import static org.junit.Assert.assertTrue;
+import static org.testng.Assert.*;
+import static org.testng.Assert.assertTrue;
 
 @Slf4j
 public class NavBarMenuRedirection extends AbstractSteps {
@@ -37,22 +37,22 @@ public class NavBarMenuRedirection extends AbstractSteps {
     }
 
     @When("Hover pointer over {string} menu in the navigation bar")
-    public void hoverPointerOverMenuInTheNavigationBar(String navbar) throws PendingException {
+    public void hoverPointerOverMenuInTheNavigationBar(String navbar) {
         hoverOverTheNavigationBar(navbar);
     }
 
     @When("Click on {string} dropdown option")
-    public void clickOnDropdownOption(String dropdown) throws PendingException {
+    public void clickOnDropdownOption(String dropdown) {
         clickElement(pageData.referencedElement.findElement(By.xpath("./ancestor::label/following-sibling::div//a[.='"+ dropdown +"']")));
     }
 
     @When("Click on PL or CC or CI or TI {string} drop down option")
-    public void clickOnPersonalLoanDropDownOption(String dropdown) throws PendingException {
+    public void clickOnPersonalLoanDropDownOption(String dropdown) {
         clickElementByLocator(By.linkText(dropdown));
     }
 
     @Then("Verify url {string} page is displayed")
-    public void verifyUrlPageIsDisplayed(String urlName) throws PendingException {
+    public void verifyUrlPageIsDisplayed(String urlName) {
         waitUntilFinishRedirectToURLContains(urlName);
         //Verify Page is displayed
         assertTrue(getDriver().getCurrentUrl().contains(urlName));
@@ -61,7 +61,7 @@ public class NavBarMenuRedirection extends AbstractSteps {
     }
 
     @When("Click on {string} navigation bar menu")
-    public void clickOnNavigationBarMenu(String navbar) throws PendingException {
+    public void clickOnNavigationBarMenu(String navbar) {
         if (isMobile() && !navbar.equals("TALK TO US")) {
             myHomePage.openMobileNavbar();
         }
@@ -69,44 +69,44 @@ public class NavBarMenuRedirection extends AbstractSteps {
     }
 
     @When("Click on {string} article category drop down option")
-    public void clickOnArticleCategoryDropDownOption(String dropdown) throws PendingException {
+    public void clickOnArticleCategoryDropDownOption(String dropdown) {
         clickElement(pageData.referencedElement.findElement(By.xpath("./ancestor::label/following-sibling::div//a[.='"+ dropdown +"']")));
     }
 
     @When("Verify newsletter subscription page is displayed")
-    public void verifyNewsletterSubscriptionPageIsDisplayed() throws PendingException {
-        assertEquals(getBaseUrl() + "/", getDriver().getCurrentUrl());
+    public void verifyNewsletterSubscriptionPageIsDisplayed() {
+        assertEquals(getDriver().getCurrentUrl(), getBaseUrl() + "/");
         log.info("curl: " + getDriver().getCurrentUrl());
         scrollElementToMiddle(getDriver().findElement(By.id("newsletter")));
         waitUntilElementVisible(getDriver().findElement(By.id("newsletter")));
     }
 
     @And("Submit a valid email address {string}")
-    public void submitAValidEmailAddress(String email) throws PendingException {
+    public void submitAValidEmailAddress(String email) {
         enterInputWithTextByLocator(email, (globalManager.display.equals(DisplayType.DESKTOP)) ? By.id("subscribe-email-input") : By.id("subscribe-email-input-mobile"));
         clickElementByLocator((globalManager.display.equals(DisplayType.DESKTOP)) ? By.id("mail-button") : By.id("mail-button-mobile"));
     }
 
     @Then("Newsletter subscription popup successful message is displayed")
-    public void newsletterSubscriptionPopupSuccessfulMessageIsDisplayed() throws PendingException, InterruptedException {
+    public void newsletterSubscriptionPopupSuccessfulMessageIsDisplayed() throws InterruptedException {
         By textLocator = By.id((globalManager.display.equals(DisplayType.DESKTOP)) ? "validation-text" : "validation-text-mobile");
         waitUntilElementVisible(textLocator);
         WebElement validation = getDriver().findElement(textLocator);
         log.info(validation.getText());
-        assertEquals("Email is valid", validation.getText());
+        assertEquals(validation.getText(), "Email is valid");
     }
 
     @When("Scroll into More menu in the Comparehero footer")
-    public void scrollIntoMoreMenuInTheCompareheroFooter() throws PendingException, InterruptedException {
+    public void scrollIntoMoreMenuInTheCompareheroFooter() throws InterruptedException {
         seleniumUtil.scrollIntoElement(myHomePage.mobileFooterContactUsorAboutUsMenu);
         if (isMobile()) {
-                seleniumUtil.clickElement(myHomePage.mobileFooterContactUsorAboutUsMenu);
-                seleniumUtil.waitUntilElementVisible(myHomePage.mobileFooterContactUsorAboutUsMenu.findElement(By.xpath("./following-sibling::div")));
+            seleniumUtil.clickElement(myHomePage.mobileFooterContactUsorAboutUsMenu);
+            seleniumUtil.waitUntilElementVisible(myHomePage.mobileFooterContactUsorAboutUsMenu.findElement(By.xpath("./following-sibling::div")));
         }
     }
 
     @When("Click on {string}")
-    public void clickOn(String varFooter) throws PendingException {
+    public void clickOn(String varFooter) {
         if (isMobile()) waitUntilElementVisible(myHomePage.getFooterSubContactUsorAboutUsMenu(varFooter));
         scrollIntoElement(myHomePage.getFooterSubContactUsorAboutUsMenu(varFooter));
         clickElement(myHomePage.getFooterSubContactUsorAboutUsMenu(varFooter));
@@ -114,13 +114,13 @@ public class NavBarMenuRedirection extends AbstractSteps {
     }
 
     @When("Hover over {string} on the Navigation bar")
-    public void hoverOverTheNavigationBar(String navbarMenu) throws PendingException {
+    public void hoverOverTheNavigationBar(String navbarMenu) {
         pageData.referencedElement = myHomePage.getNavbarMenu(navbarMenu);
         myHomePage.hoverNavBarMenu(navbarMenu);
     }
 
     @When("Click on {string} in the dropdown menu that appears")
-    public void clickOnCarInsuranceInTheDropdownMenuThatAppears(String subMenu) throws PendingException {
+    public void clickOnCarInsuranceInTheDropdownMenuThatAppears(String subMenu) {
         assertNotNull(pageData.referencedElement);
         WebElement dropdownMenu = pageData.referencedElement.findElement(By.xpath("./ancestor::label/following-sibling::div//a[.='"+ subMenu +"']"));
         assertTrue(dropdownMenu.isDisplayed());
@@ -134,7 +134,7 @@ public class NavBarMenuRedirection extends AbstractSteps {
     }
 
     @Then("Verify popup TALK TO US page is displayed")
-    public void verifyPopupTALKTOUSPageIsDisplayed() throws PendingException {
+    public void verifyPopupTALKTOUSPageIsDisplayed() {
         if (globalManager.display == DisplayType.DESKTOP) {
             assertTrue(myHomePage.talkToUsCall.isDisplayed());
             assertTrue(myHomePage.talkToUsBusiness.isDisplayed());
@@ -149,18 +149,18 @@ public class NavBarMenuRedirection extends AbstractSteps {
     }
 
     @When("Check Banner Image")
-    public void checkBannerImage() throws PendingException {
+    public void checkBannerImage() {
         waitUntilElementVisible(By.xpath("//div[@class='container-fluid']/a[1]"));
     }
 
     @Then("Verify banner Image Navigation bar")
-    public void verifyBannerImageNavigationBar() throws PendingException {
+    public void verifyBannerImageNavigationBar() {
         assertTrue(getDriver().findElement(By.xpath("//div[@class='container-fluid']/a[1]")).isDisplayed());
     }
 
     @Then("Homepage heading Image is displayed")
     public void homepageHeadingImageIsDisplayed() {
-        
+
     }
 
     @Then("Homepage mission statement panel section is displayed")
@@ -202,4 +202,3 @@ public class NavBarMenuRedirection extends AbstractSteps {
 //        phHomePage.homepageSocialMediaBar.isDisplayed();
     }
 }
-

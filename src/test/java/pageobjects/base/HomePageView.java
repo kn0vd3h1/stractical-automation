@@ -9,7 +9,15 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-import static org.junit.Assert.assertNotNull;
+// =================================================================
+// PERUBAHAN UTAMA: Mengganti import JUnit ke TestNG Assertions
+// Hapus import JUnit:
+// import static org.testng.Assert.assertNotNull;
+
+// Tambahkan import TestNG:
+import static org.testng.Assert.assertNotNull;
+// =================================================================
+
 
 public abstract class HomePageView {
     @Autowired
@@ -31,21 +39,12 @@ public abstract class HomePageView {
 
     //general implementation of click CTA button
     protected void clickCtaBtn(WebElement ctaBtn, WebDriver driver) {
+        // Pemanggilan assertNotNull sekarang menggunakan versi TestNG
         assertNotNull(ctaBtn);
         seleniumUtil.waitUntilElementVisible(ctaBtn);
 
         if (globalManager.display == DisplayType.MOBILE) {
-//            String scrollElementIntoMiddle = "var viewPortHeight = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);"
-//                    + "var elementTop = arguments[0].getBoundingClientRect().top;"
-//                    + "window.scrollBy(0, elementTop-(viewPortHeight/2));";
-//            JavascriptExecutor jse2 = (JavascriptExecutor)driver;
-//            jse2.executeScript(scrollElementIntoMiddle, ctaBtn);
-//            if (seleniumUtil.elementExist(By.xpath("//nav[1]/div[@class='container-fluid']/a[1]/img[1]")))
-//                seleniumUtil.scrollElementToBelowElement(ctaBtn,
-//                        globalManager.driver.findElement(By.xpath("//nav[1]/div[@class='container-fluid']/a[1]/img[1]")));
-//            else
-//                seleniumUtil.scrollElementToBelowElement(ctaBtn,
-//                    globalManager.driver.findElement(By.className("navbar-header")));
+            // Kode scroll yang sudah ada bisa dipertahankan
             seleniumUtil.scrollIntoElement(ctaBtn);
         }
         seleniumUtil.clickElement(ctaBtn);

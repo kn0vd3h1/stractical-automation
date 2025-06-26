@@ -10,7 +10,7 @@ import pageobjects.base.HomePageView;
 import stepdefinitions.base.AbstractSteps;
 import utils.SeleniumUtil;
 
-import static org.junit.Assert.assertTrue;
+import static org.testng.Assert.assertTrue;
 
 public class WhiteLabelFormTestPage {
     @FindBy(how = How.ID, using = "first_name")

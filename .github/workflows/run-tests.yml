@@ -1,0 +1,82 @@
+name: Run Automation Tests
+
+# ===================================================================
+# Triggers
+# ===================================================================
+# This workflow will run in two situations:
+# 1. On every push to the 'main' branch.
+# 2. On every Pull Request targeting the 'main' branch.
+on:
+  push:
+    branches: [ "main" ]
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    branches: [ "main" ]
+
+jobs:
+  # ===================================================================
+  # Test Execution Job (Runs in Parallel)
+  # ===================================================================
+  run-test-suite:
+    # Use the latest OS provided by GitHub
+    runs-on: ubuntu-latest
+
+    # Grant correct permissions for the test reporter to post results
+    permissions:
+      checks: write
+      pull-requests: write
+
+    # PARALLEL STRATEGY: Define a matrix for each test profile
+    strategy:
+      # 'fail-fast: false' ensures all jobs complete, even if one fails
+      fail-fast: false
+      matrix:
+        # List of all test profiles from pom.xml to run in parallel
+        profile: [
+          'my-desktop-tests',
+          'my-mobile-tests',
+          'ph-desktop-tests',
+          'ph-mobile-tests'
+        ]
+
+    steps:
+      # Step 1: Checkout the repository code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        # When using 'pull_request_target', we must explicitly checkout the PR code
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      # Step 2: Set up Java JDK 17 environment
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      # Step 3: Run tests using Maven with the profile from the matrix
+      - name: Run tests for ${{ matrix.profile }}
+        # We use ${{ matrix.profile }} to dynamically select the profile
+        # and the 'ci' profile to ensure the build fails on test errors.
+        run: mvn clean verify -P ${{ matrix.profile }},ci
+
+      # Step 4: Publish a summary of test results to the GitHub Actions page
+      - name: Publish Test Report (${{ matrix.profile }})
+        uses: dorny/test-reporter@v1
+        # Always run this step, even if previous steps fail, to ensure reports are published
+        if: always()
+        with:
+          # Provide a unique name for each test summary report
+          name: Test Results (${{ matrix.profile }})
+          path: target/surefire-reports/TEST-*.xml
+          reporter: java-junit
+
+      # Step 5: Upload the detailed HTML report as a downloadable artifact
+      - name: Upload Detailed HTML Report (${{ matrix.profile }})
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          # Provide a unique name for each report artifact to avoid collisions
+          name: html-report-${{ matrix.profile }}
+          path: test-output/SparkReport/

@@ -18,7 +18,7 @@ import utils.StringUtil;
 import java.util.List;
 
 import static io.cucumber.spring.CucumberTestContext.SCOPE_CUCUMBER_GLUE;
-import static org.junit.Assert.assertNotEquals;
+import static org.testng.Assert.assertNotEquals;
 
 @Slf4j
 @Component

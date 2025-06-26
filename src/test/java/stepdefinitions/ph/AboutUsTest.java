@@ -16,8 +16,8 @@ import pageobjects.ph.PHHomePage;
 import stepdefinitions.base.AbstractSteps;
 import utils.SeleniumUtil;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertTrue;
 
 @Slf4j
 public class AboutUsTest extends AbstractSteps {

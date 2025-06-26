@@ -20,7 +20,7 @@ import utils.StringUtil;
 import java.net.MalformedURLException;
 import java.util.List;
 
-import static org.junit.Assert.assertNotEquals;
+import static org.testng.Assert.assertNotEquals;
 
 @Slf4j
 public class PartnerSubmitSteps extends AbstractSteps {

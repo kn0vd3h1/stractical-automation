@@ -1,31 +1,29 @@
 package stepdefinitions.th;
 
-import enums.DeploymentType;
 import enums.DisplayType;
 import globalmanagers.GlobalManager;
 import globalmanagers.URLSlugs;
+import io.cucumber.java.PendingException;
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.checkerframework.checker.nullness.compatqual.NullableDecl;
+import lombok.extern.slf4j.Slf4j;
+import org.openqa.selenium.By;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedCondition;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.springframework.beans.factory.annotation.Autowired;
 import pageobjects.th.THHomePage;
 import pageobjects.th.THPIForm;
 import stepdefinitions.base.AbstractSteps;
 import utils.SeleniumUtil;
-import io.cucumber.java.PendingException;
-import io.cucumber.java.en.And;
-import io.cucumber.java.en.Then;
-import lombok.extern.slf4j.Slf4j;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import utils.StringUtil;
 
 import java.util.List;
 
-import static org.junit.Assert.*;
+import static org.testng.Assert.*;
 
 @Slf4j
 public class CISubmitSteps extends AbstractSteps {
@@ -138,9 +136,8 @@ public class CISubmitSteps extends AbstractSteps {
         //somehow in TH this apply button requires several click to proceed
         clickElement(firstDataList.findElement(applyBtnLocator));
         seleniumUtil.waitFor(new ExpectedCondition<Boolean>() {
-            @NullableDecl
             @Override
-            public Boolean apply(@NullableDecl WebDriver input) {
+            public Boolean apply(WebDriver input) {
                 try {
                     clickElement(firstDataList.findElement(applyBtnLocator));
                     return StringUtil.removeTrailingSlash(getDriver().getCurrentUrl()).equals(getBaseUrl() + URLSlugs.CI_SUCCESS);

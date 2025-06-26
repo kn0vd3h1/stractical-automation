@@ -8,8 +8,8 @@ import io.cucumber.java.en.And;
 import lombok.extern.slf4j.Slf4j;
 import org.openqa.selenium.TimeoutException;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertTrue;
 
 @Slf4j
 public class THCommonSteps extends AbstractSteps {

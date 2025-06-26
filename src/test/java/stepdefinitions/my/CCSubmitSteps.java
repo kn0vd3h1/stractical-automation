@@ -8,7 +8,6 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
-import org.checkerframework.checker.nullness.compatqual.NullableDecl;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -24,15 +23,10 @@ import stepdefinitions.base.AbstractSteps;
 import utils.SeleniumUtil;
 import utils.StringUtil;
 
-import javax.mail.MessagingException;
-import java.io.IOException;
-import java.sql.Timestamp;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
 import java.util.List;
 
-import static org.junit.Assert.*;
+import static org.testng.Assert.*;
 
 @Slf4j
 public class CCSubmitSteps extends AbstractSteps {
@@ -360,10 +354,8 @@ public class CCSubmitSteps extends AbstractSteps {
     @When("Verify Affiliate journey id is display")
     public void verifyAffiliateJourneyIdIsDisplay() throws PendingException {
         seleniumUtil.waitFor(new ExpectedCondition<Boolean>() {
-
-            @NullableDecl
             @Override
-            public Boolean apply(@NullableDecl WebDriver driver) {
+            public Boolean apply(WebDriver driver) {
                 return (Boolean) !seleniumUtil.getSessionStorageValue("journey_id").equals("");
             }
         });
@@ -375,10 +367,8 @@ public class CCSubmitSteps extends AbstractSteps {
     @And("Verify same Affiliate journey id is display")
     public void verifySameAffiliateJourneyIdIsDisplay() throws PendingException {
         seleniumUtil.waitFor(new ExpectedCondition<Boolean>() {
-
-            @NullableDecl
             @Override
-            public Boolean apply(@NullableDecl WebDriver driver) {
+            public Boolean apply(WebDriver driver) {
                 return (Boolean) !seleniumUtil.getSessionStorageValue("journey_id").equals("");
             }
         });
@@ -392,10 +382,8 @@ public class CCSubmitSteps extends AbstractSteps {
     @And("Verify Affiliate journey id \\(A) is display")
     public void verifyAffiliateJourneyIdAIsDisplay() throws PendingException {
         seleniumUtil.waitFor(new ExpectedCondition<Boolean>() {
-
-            @NullableDecl
             @Override
-            public Boolean apply(@NullableDecl WebDriver driver) {
+            public Boolean apply(WebDriver driver) {
                 return (Boolean) !seleniumUtil.getSessionStorageValue("journey_id").equals("");
             }
         });
@@ -407,10 +395,8 @@ public class CCSubmitSteps extends AbstractSteps {
     @And("Verify new Affiliate journey id \\(B) is display")
     public void verifyNewAffiliateJourneyIdBIsDisplay()  throws PendingException {
         seleniumUtil.waitFor(new ExpectedCondition<Boolean>() {
-
-            @NullableDecl
             @Override
-            public Boolean apply(@NullableDecl WebDriver driver) {
+            public Boolean apply(WebDriver driver) {
                 return (Boolean) !seleniumUtil.getSessionStorageValue("journey_id").equals("");
             }
         });
@@ -426,10 +412,8 @@ public class CCSubmitSteps extends AbstractSteps {
         List<String> tabHandles = new ArrayList<>(getDriver().getWindowHandles());
         getDriver().switchTo().window(tabHandles.get(0));
         seleniumUtil.waitFor(new ExpectedCondition<Boolean>() {
-
-            @NullableDecl
             @Override
-            public Boolean apply(@NullableDecl WebDriver driver) {
+            public Boolean apply(WebDriver driver) {
                 return (Boolean) seleniumUtil.getSessionStorageValue("journey_id").equals("");
             }
         });

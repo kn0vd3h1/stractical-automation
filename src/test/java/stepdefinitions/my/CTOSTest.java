@@ -23,7 +23,7 @@ import utils.SeleniumUtil;
 import java.util.HashSet;
 import java.util.Set;
 
-import static org.junit.Assert.*;
+import static org.testng.Assert.*;
 
 @Slf4j
 public class CTOSTest extends AbstractSteps {

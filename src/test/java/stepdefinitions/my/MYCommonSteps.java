@@ -14,7 +14,7 @@ import pageobjects.my.MYHomePage;
 import stepdefinitions.base.AbstractSteps;
 import utils.SeleniumUtil;
 
-import static org.junit.Assert.assertEquals;
+import static org.testng.Assert.assertEquals;
 
 @Slf4j
 public class MYCommonSteps extends AbstractSteps {

@@ -12,8 +12,8 @@ import pageobjects.my.CCResultPage;
 import stepdefinitions.base.AbstractSteps;
 import utils.SeleniumUtil;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.testng.Assert.assertFalse;
+import static org.testng.Assert.assertTrue;
 
 @Slf4j
 public class GiftOptionsTest extends AbstractSteps {

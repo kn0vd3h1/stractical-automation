@@ -11,7 +11,6 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
-import org.checkerframework.checker.nullness.compatqual.NullableDecl;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -26,7 +25,7 @@ import java.math.BigInteger;
 import java.util.List;
 import java.util.Random;
 
-import static org.junit.Assert.*;
+import static org.testng.Assert.*;
 import static pageobjects.my.PLProductPage.SECTIONTAB.*;
 
 @Slf4j
@@ -526,9 +525,8 @@ public class PLProductPageTest extends AbstractSteps {
         waitUntilAttributeElementContains(plProductPage.getNewsletterSubscribeValidationPopup(), "class", "top-green");
         log.info("expected message: " + message.toLowerCase());
         seleniumUtil.waitFor(new ExpectedCondition<Boolean>() {
-            @NullableDecl
             @Override
-            public Boolean apply(@NullableDecl WebDriver driver) {
+            public Boolean apply(WebDriver driver) {
                 if (plProductPage.getNewsletterSubscribeValidationText().getText().contains("You're already subscribed")) {
                     String randomEmail = emailGenerate(pageData.getCustomData("email"));
                     log.info("generate: " + randomEmail);
@@ -554,9 +552,8 @@ public class PLProductPageTest extends AbstractSteps {
         waitUntilAttributeElementContains(plProductPage.getNewsletterSubscribeValidationPopup(), "class", "top-green");
         log.info("expected message: " + message.toLowerCase());
         seleniumUtil.waitFor(new ExpectedCondition<Boolean>() {
-            @NullableDecl
             @Override
-            public Boolean apply(@NullableDecl WebDriver driver) {
+            public Boolean apply(WebDriver driver) {
                 log.info("validation text message: " + plProductPage.getNewsletterSubscribeValidationText().getText());
                 if (plProductPage.getNewsletterSubscribeValidationText().getText().trim().isEmpty()) {
                     Actions actions = new Actions(driver);

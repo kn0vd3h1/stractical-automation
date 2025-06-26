@@ -3,7 +3,6 @@ package pageobjects.th;
 import enums.DeploymentType;
 import enums.DisplayType;
 import globalmanagers.EnvManager;
-import org.checkerframework.checker.nullness.compatqual.NullableDecl;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.interactions.Actions;
