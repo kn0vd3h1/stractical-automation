@@ -5,9 +5,10 @@ import io.cucumber.testng.CucumberOptions;
 import org.testng.annotations.DataProvider;
 
 @CucumberOptions(
-        // PERBAIKAN: Mengarahkan ke direktori, bukan file tunggal, dengan path standar Maven
-        features = {"Features/MY/Bariatric Page.feature"},
-        glue = {"stepdefinitions/my", "stepdefinitions/base"},
+        // PERBAIKAN: Mengarahkan runner untuk hanya menjalankan satu file fitur spesifik.
+        // Sebelumnya, ini menunjuk ke direktori ("classpath:MY").
+        features = "Features/MY/Bariatric Page.feature",
+        glue = {"stepdefinitions.my", "stepdefinitions.base"},
         plugin = {
                 "pretty",
                 "html:target/cucumber-reports/cucumber-report-desktop.html",

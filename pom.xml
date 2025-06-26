@@ -118,7 +118,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- ExtentReports Adapter untuk Cucumber 7 -->
+        <!-- ExtentReports Adapter for Cucumber 7 -->
         <dependency>
             <groupId>tech.grasshopper</groupId>
             <artifactId>extentreports-cucumber7-adapter</artifactId>
@@ -136,6 +136,15 @@
     </dependencies>
 
     <build>
+        <!-- PERBAIKAN: Menambahkan direktori 'Features' sebagai sumber daya tes -->
+        <testResources>
+            <testResource>
+                <directory>src/test/resources</directory>
+            </testResource>
+            <testResource>
+                <directory>Features</directory>
+            </testResource>
+        </testResources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -151,8 +160,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven.surefire.plugin.version}</version>
                 <configuration>
-                    <!-- Konfigurasi default (untuk lokal): Abaikan kegagalan tes -->
-                    <testFailureIgnore>true</testFailureIgnore>
+                    <!-- Perilaku default Maven adalah gagal jika tes error. Kita biarkan seperti ini. -->
                 </configuration>
             </plugin>
         </plugins>
@@ -256,18 +264,18 @@
         </profile>
 
         <!-- =================================================================== -->
-        <!-- PROFIL BARU: Khusus untuk Continuous Integration (GitHub Actions)   -->
+        <!-- PROFIL BARU: Khusus untuk menjalankan tes di LOKAL                   -->
         <!-- =================================================================== -->
         <profile>
-            <id>ci</id>
+            <id>local</id>
             <build>
                 <plugins>
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
-                            <!-- Menimpa konfigurasi default: JANGAN abaikan kegagalan tes -->
-                            <testFailureIgnore>false</testFailureIgnore>
+                            <!-- Saat profil 'local' aktif, abaikan kegagalan tes -->
+                            <testFailureIgnore>true</testFailureIgnore>
                         </configuration>
                     </plugin>
                 </plugins>
