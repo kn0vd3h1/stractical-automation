@@ -9,7 +9,7 @@ import org.openqa.selenium.support.How;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import utils.SeleniumUtil;
 
-import static org.junit.Assert.assertTrue;
+import static org.testng.Assert.assertTrue;
 
 public class PHPIForm {
     @FindBy(how = How.XPATH, using = "//div[@id = 'personal-info']")

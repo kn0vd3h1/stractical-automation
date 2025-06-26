@@ -7,11 +7,11 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.How;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import static org.junit.Assert.*;
+import static org.testng.Assert.*;
 
 import java.util.List;
 
-import static org.junit.Assert.assertTrue;
+import static org.testng.Assert.assertTrue;
 
 public class THPIForm {
     @FindBy(how = How.XPATH, using = "//div[@id = 'personal-info']")

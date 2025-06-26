@@ -1,7 +1,6 @@
 package stepdefinitions.base;
 
 import enums.CountryType;
-import enums.DeploymentType;
 import enums.DisplayType;
 import globalmanagers.Constants;
 import globalmanagers.GlobalManager;
@@ -34,8 +33,16 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import static org.junit.Assert.*;
-import static org.junit.Assert.assertFalse;
+// =================================================================
+// PERUBAHAN UTAMA: Mengganti import JUnit ke TestNG Assertions
+// Hapus import JUnit:
+// import static org.testng.Assert.*;
+// import static org.testng.Assert.assertFalse;
+
+// Tambahkan import TestNG:
+import static org.testng.Assert.*;
+// =================================================================
+
 import static stepdefinitions.base.BaseSteps.CTAType.*;
 
 @Slf4j
@@ -87,18 +94,6 @@ public class BaseSteps extends AbstractSteps {
         initDriver();
     }
 
-//    @Before("@upload")
-//    public void downloadFileForUploadPurpose() throws IOException {
-//        FileUtil.downloadImage(new URL(Constants.IMAGE_URL_TO_DOWNLOAD), Constants.IMAGE_NAME);
-//        log.info("Sample Image created successfully");
-//    }
-//
-//    @Before("@upload-xtra-size")
-//    public void downloadLargeFileForUploadPurpose() throws IOException {
-//        FileUtil.downloadImage(new URL(Constants.IMAGE_LARGE_URL_TO_DOWNLOAD), Constants.IMAGE_LARGE_NAME);
-//        log.info("Sample Large Image created successfully");
-//    }
-
     @After
     public void destroyDriver(Scenario scenario) {
         destroyDriver(!scenario.isFailed());
@@ -119,14 +114,14 @@ public class BaseSteps extends AbstractSteps {
     }
 
     @Given("Open the browser")
-    public void openTheBrowser() throws PendingException {
+    public void openTheBrowser() {
         if (getDriver() == null)
             createDriver();
         assertNotNull(getDriver());
     }
 
     @Given("Open landing page")
-    public void openThePage() throws PendingException {
+    public void openThePage() {
         setModHeaderExtension();
         navigateInto(globalManager.baseUrl);
         if (elementExist(By.xpath("//div[@id='baseurl']")))//div[@id='__next']
@@ -190,51 +185,53 @@ public class BaseSteps extends AbstractSteps {
     }
 
     @Then("Closes the tab")
-    public void closesTheTab() throws PendingException {
+    public void closesTheTab() {
         seleniumUtil.closesTheTab();
     }
 
     @Then("Close browser")
-    public void closeBrowser() throws PendingException {
+    public void closeBrowser() {
         List<String> tabHandles = new ArrayList<>(getDriver().getWindowHandles());
         destroyDriver(tabHandles.size() > 1);
     }
 
     @When("Click back button on the browser")
-    public void clickBackButtonOnTheBrowser() throws PendingException {
+    public void clickBackButtonOnTheBrowser() {
         getDriver().navigate().back();
     }
 
     @When("Check newsletter subscription page is displayed")
-    public void checkNewsletterSubscriptionPageIsDisplayed() throws PendingException {
+    public void checkNewsletterSubscriptionPageIsDisplayed() {
         thHomePage = loadPageComponent(THHomePage.class);
-        assertEquals(getBaseUrl() + "/", getDriver().getCurrentUrl());
+        // PERUBAHAN: Urutan parameter assertEquals diganti menjadi (actual, expected)
+        assertEquals(getDriver().getCurrentUrl(), getBaseUrl() + "/");
         log.info("curl: " + getDriver().getCurrentUrl());
 //        scrollIntoElement(thHomePage.newsLetterPanel);
         waitUntilElementVisible(thHomePage.newsLetterPanel);
     }
 
     @And("Enter a invalid email address {string}")
-    public void enterAInvalidEmailAddress(String email) throws PendingException {
+    public void enterAInvalidEmailAddress(String email) {
         thHomePage = loadPageComponent(THHomePage.class);
         enterInputWithTextByElement(email, thHomePage.newsLetterInput);
         thHomePage.newsLetterInput.sendKeys(Keys.TAB);
     }
 
     @And("Check validation Messages is displayed")
-    public void checkValidationMessagesIsDisplayed() throws PendingException {
+    public void checkValidationMessagesIsDisplayed() {
         thHomePage = loadPageComponent(THHomePage.class);
         waitUntilElementVisible(thHomePage.newsLetterValidation);
         log.info(thHomePage.newsLetterValidation.getText());
         String ExpectedValidations = globalManager.country.equals(CountryType.TH) ?
                 "กรุณาใส่อีเมลให้ถูกต้อง" : "Please input a valid email address";
-        assertEquals(ExpectedValidations, thHomePage.newsLetterValidation.getText());
+        // PERUBAHAN: Urutan parameter assertEquals diganti menjadi (actual, expected)
+        assertEquals(thHomePage.newsLetterValidation.getText(), ExpectedValidations);
         assertTrue(thHomePage.newsLetterLabel.getAttribute("class").contains("error"));
         assertFalse(thHomePage.newsLetterButton.isEnabled());
     }
 
     @And("Enter and submit a valid email address {string}")
-    public void enterAndSubmitAValidEmailAddress(String email) throws PendingException {
+    public void enterAndSubmitAValidEmailAddress(String email) {
         thHomePage = loadPageComponent(THHomePage.class);
         enterInputWithTextByElement(email, thHomePage.newsLetterInput);
         assertFalse(thHomePage.newsLetterLabel.getAttribute("class").contains("error"));
@@ -243,7 +240,7 @@ public class BaseSteps extends AbstractSteps {
     }
 
     @Then("Verify Newsletter subscription successful message is displayed")
-    public void verifyNewsletterSubscriptionSuccessfulMessageIsDisplayed() throws PendingException {
+    public void verifyNewsletterSubscriptionSuccessfulMessageIsDisplayed() {
         thHomePage = loadPageComponent(THHomePage.class);
         waitUntilElementVisible(thHomePage.newsletterDisplaySuccessMessage);
         log.info(thHomePage.newsletterDisplaySuccessMessage.getText());
@@ -254,7 +251,7 @@ public class BaseSteps extends AbstractSteps {
     }
 
     @When("User checks receive email in inbox with username {string} and password {string}")
-    public void userChecksReceiveEmailInInboxWithUsernameAndPassword(String email, String pass) throws MessagingException, PendingException {
+    public void userChecksReceiveEmailInInboxWithUsernameAndPassword(String email, String pass) throws MessagingException {
         log.info("time before submit... " + getLatestEmailTimestamp());
 //        assertTrue(seleniumUtil.checkEmail(email, pass , new Date(getLatestEmailTimestamp()*1000)));
         log.info("message received by email...");
@@ -282,11 +279,11 @@ public class BaseSteps extends AbstractSteps {
     }
 
     private void handleCookieAlert() {
-            try {
-                waitUntilElementVisible(phHomePage.cookiePolicyWrapper);
-                clickElement(phHomePage.cookieAcceptBtn);
-                waitUntilElementGone(phHomePage.cookiePolicyWrapper);
-            } catch (NoSuchElementException | TimeoutException ignored) { }
+        try {
+            waitUntilElementVisible(phHomePage.cookiePolicyWrapper);
+            clickElement(phHomePage.cookieAcceptBtn);
+            waitUntilElementGone(phHomePage.cookiePolicyWrapper);
+        } catch (NoSuchElementException | TimeoutException ignored) { }
     }
 
     private void handleOneSignalPopup() {

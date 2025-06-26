@@ -7,7 +7,6 @@ import io.cucumber.java.PendingException;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
-import org.checkerframework.checker.nullness.compatqual.NullableDecl;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -21,12 +20,10 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
-import static org.junit.Assert.assertNotEquals;
-import static org.junit.Assert.assertTrue;
+import static org.testng.Assert.assertNotEquals;
+import static org.testng.Assert.assertTrue;
 
 @Slf4j
 public class TISubmitSteps extends AbstractSteps {
@@ -70,7 +67,7 @@ public class TISubmitSteps extends AbstractSteps {
         waitUntilElementGone(By.xpath("//*[@class = ' css-26l3qy-menu']"));
 
         clickElementByLocator(By.xpath((globalManager.display.equals(DisplayType.DESKTOP)) ? "//div[@class='hidden-xs-down']//input[@id='startDate']" : "//div[@class='hidden-xs-up']//input[@id='startDate']"));
-        handlePopupDate(startDate, new Date().toInstant().atZone(ZoneId.systemDefault()).toLocalDate());
+        handlePopupDate(startDate, LocalDate.now());
     }
 
     @When("Select {string} for End Date")
@@ -97,9 +94,8 @@ public class TISubmitSteps extends AbstractSteps {
             String currentMonthText = getDriver().findElement(By.xpath("//div[contains(@class,'DayPicker_transitionContainer')]//div[contains(@class, 'CalendarMonth') and @data-visible = 'true']//div[contains(@class, 'CalendarMonth_caption')]")).getText();
             clickElementByLocator(By.xpath("//div[@class='DayPickerNavigation DayPickerNavigation_1 DayPickerNavigation__horizontal DayPickerNavigation__horizontal_2']/child::div[2]"));
             seleniumUtil.waitFor(new ExpectedCondition<Boolean>() {
-                @NullableDecl
                 @Override
-                public Boolean apply(@NullableDecl WebDriver driver) {
+                public Boolean apply(WebDriver driver) {
                     String monthText = getDriver().findElement(By.xpath("//div[contains(@class,'DayPicker_transitionContainer')]//div[contains(@class, 'CalendarMonth') and @data-visible = 'true']//div[contains(@class, 'CalendarMonth_caption')]")).getText();
                     return !monthText.equalsIgnoreCase(currentMonthText);
                 }

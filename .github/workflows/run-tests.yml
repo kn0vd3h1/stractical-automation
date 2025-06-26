@@ -1,0 +1,66 @@
+name: Run Automation Tests (Parallel)
+
+# Trigger: This workflow runs on every push or pull_request to the main branch
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  # Main job name
+  run-test-suite:
+    # Use the latest OS provided by GitHub
+    runs-on: ubuntu-latest
+
+    # PARALLEL STRATEGY: Define a matrix for each test profile
+    strategy:
+      # 'fail-fast: false' means if one job fails, other jobs will continue to run
+      fail-fast: false
+      matrix:
+        # List of all test profiles from pom.xml to run in parallel
+        profile: [
+          'my-desktop-tests',
+          'my-mobile-tests',
+          'ph-desktop-tests',
+          'ph-mobile-tests'
+        ]
+
+    steps:
+      # Step 1: Checkout your repository code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Set up Java JDK 17 environment
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      # Step 3: Run tests using Maven with the profile from the matrix
+      - name: Run tests for ${{ matrix.profile }}
+        # Note how we use ${{ matrix.profile }} to dynamically select the profile
+        # and the 'ci' profile to ensure the build fails on test errors.
+        run: mvn clean verify -P ${{ matrix.profile }},ci
+
+      # Step 4: Publish test results (unique for each job)
+      - name: Publish Test Report (${{ matrix.profile }})
+        uses: dorny/test-reporter@v1
+        # Always run this step, even if previous steps fail, to ensure reports are published
+        if: always()
+        with:
+          # Provide a unique name for each test summary report
+          name: Test Results (${{ matrix.profile }})
+          path: target/surefire-reports/TEST-*.xml
+          reporter: java-junit
+
+      # Step 5: Upload detailed HTML report (unique for each job)
+      - name: Upload Detailed HTML Report (${{ matrix.profile }})
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          # Provide a unique name for each report artifact to avoid collisions
+          name: html-report-${{ matrix.profile }}
+          path: test-output/SparkReport/

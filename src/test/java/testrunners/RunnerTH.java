@@ -1,12 +1,16 @@
 package testrunners;
 
-import io.cucumber.junit.Cucumber;
-import io.cucumber.junit.CucumberOptions;
-import org.junit.runner.RunWith;
+import io.cucumber.testng.AbstractTestNGCucumberTests;
+import io.cucumber.testng.CucumberOptions;
+import org.testng.annotations.DataProvider;
 
-import static io.cucumber.junit.CucumberOptions.SnippetType.CAMELCASE;
+// =================================================================
+// PERUBAHAN UTAMA:
+// 1. Hapus semua import dari io.cucumber.junit dan org.junit.runner.RunWith
+// 2. Kelas ini sekarang "extends AbstractTestNGCucumberTests"
+// 3. Tambahkan anotasi @DataProvider untuk menjalankan skenario secara paralel
+// =================================================================
 
-@RunWith(Cucumber.class)
 @CucumberOptions(
         features = {
                 "Features/TH/CI Regression Test.feature",
@@ -22,10 +26,17 @@ import static io.cucumber.junit.CucumberOptions.SnippetType.CAMELCASE;
                 "summary",
                 "html:target/cucumber-reports",
                 "json:target/cucumber-reports/cucumber.json"},
-        snippets = CAMELCASE,
+        snippets = CucumberOptions.SnippetType.CAMELCASE,
         monochrome = true,
         tags = "not @ignore-this",
         dryRun = false /* set to true if want to test unimplemented steps*/
 )
-public class RunnerTH {
+public class RunnerTH extends AbstractTestNGCucumberTests {
+
+        // Menjalankan skenario secara paralel (sesuai dengan konfigurasi surefire Anda)
+        @Override
+        @DataProvider(parallel = true)
+        public Object[][] scenarios() {
+                return super.scenarios();
+        }
 }

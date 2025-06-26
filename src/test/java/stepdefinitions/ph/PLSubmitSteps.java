@@ -2,7 +2,7 @@ package stepdefinitions.ph;
 
 import enums.DisplayType;
 import globalmanagers.URLSlugs;
-import io.cucumber.java.PendingException;
+// import io.cucumber.java.PendingException; // SISA DARI JUNIT, DIHAPUS
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import static org.junit.Assert.*;
+import static org.testng.Assert.*;
 
 @Slf4j
 public class PLSubmitSteps extends AbstractSteps {
@@ -40,63 +40,61 @@ public class PLSubmitSteps extends AbstractSteps {
     );
 
     @When("Click on Compare Personal Loan button on PL landing page")
-    public void clickOnComparePLbtn() throws PendingException {
+    public void clickOnComparePLbtn() {
         assertURL(getBaseUrl() + URLSlugs.PL);
-
         clickElementByLocator(By.xpath("//a[@class='btn btn-success btn-lg' and contains(.,'Compare Personal Loans')]"));
     }
 
     @When("Verify PL Funnel Page")
-    public void verifyPLFunnelPagePresence() throws PendingException {
+    public void verifyPLFunnelPagePresence() {
         verifyPageUrl(URLSlugs.PL_DETAILS, SeleniumUtil.VerifyMethod.HARD);
     }
 
     @When("Select {string} for employment status")
-    public void selectEmploymentStatus(String answer) throws PendingException {
+    public void selectEmploymentStatus(String answer) {
         selectDropdownWithValueByLocator(answer, By.id("employer_status"));
     }
 
     @When("Select {string} for how long have been in current job")
-    public void timeInCurrentJob(String answer) throws PendingException {
+    public void timeInCurrentJob(String answer) {
         clickElementByLocator(By.xpath(("//*[@id='current_job']//label[@class='btn btn-default btn-job' and text() = '" + answer + "']")));
     }
 
     @When("Enter {string} for how much to borrow")
-    public void enterLoanAmount(String answer) throws PendingException {
+    public void enterLoanAmount(String answer) {
         enterInputWithTextByLocator(answer, By.id("loan-amount"));
     }
 
     @When("Select {string} for how long to return")
-    public void selectLoanTenure(String answer) throws PendingException {
+    public void selectLoanTenure(String answer) {
         selectDropdownWithValueByLocator(answer, By.id("loan-tenure"));
     }
 
     @When("Enter {string} for monthly income")
-    public void enterMonthlyIncome(String answer) throws PendingException {
+    public void enterMonthlyIncome(String answer) {
         enterInputWithTextByLocator(answer, By.id("monthly-income"));
     }
 
     @When("Select {string} for having an active card")
-    public void selectActiveCardTime(String answer) throws PendingException {
+    public void selectActiveCardTime(String answer) {
         if (globalManager.display == DisplayType.MOBILE) {
             clickElementByLocatorUsingScript(By.xpath("//div[@id='step4_mb']//label[contains(.,'" + answer + "')]"));
         } else
             clickElementByLocator(By.xpath("//*[@id='step4']//label[contains(@data-selector-input,'active_cc_status') and contains(.,'" + answer + "')]"));
-
     }
 
     @When("Click on Get Results button in PL Funnel Page")
-    public void clickGetResultsBtn() throws PendingException {
+    public void clickGetResultsBtn() {
         clickElementByLocatorUsingScript(By.id("button-submit-loan"));
     }
 
     @When("Verify PL Result Page")
-    public void verifyPLResultPage() throws PendingException {
+    public void verifyPLResultPage() {
         verifyPageUrl(URLSlugs.PL_RESULT, SeleniumUtil.VerifyMethod.HARD);
     }
 
     @When("Click Apply Now button on any pl data list")
-    public void applyAnyPersonalLoan() throws PendingException {
+    public void applyAnyPersonalLoan() {
         WebElement firstDataList = checkAndGetAnyDataList("//div[@id='list-data']/child::*");
 
         String applyBtnXpath = globalManager.display == DisplayType.DESKTOP
@@ -107,7 +105,7 @@ public class PLSubmitSteps extends AbstractSteps {
     }
 
     @When("Click {string} Product Image from loan list")
-    public void clickSpecificProductImageFromLoanList(String loanName) throws PendingException {
+    public void clickSpecificProductImageFromLoanList(String loanName) {
         if (globalManager.display == DisplayType.DESKTOP) {
             checkAndGetAnyDataList("//div[@id='list-data']/child::*");
             String anchorXpath = globalManager.display == DisplayType.DESKTOP ?
@@ -132,7 +130,7 @@ public class PLSubmitSteps extends AbstractSteps {
     }
 
     @When("Click {string} Product Name from loan list")
-    public void clickProductNameFromLoanList(String loanName) throws PendingException {
+    public void clickProductNameFromLoanList(String loanName) {
         checkAndGetAnyDataList("//div[@id='list-data']/child::*");
 
         String anchorXpath = globalManager.display == DisplayType.DESKTOP ?
@@ -156,7 +154,7 @@ public class PLSubmitSteps extends AbstractSteps {
     }
 
     @When("Click Apply Now button on PL partner page")
-    public void clickApplyNowButtonOnPartnerPage() throws PendingException {
+    public void clickApplyNowButtonOnPartnerPage() {
         By applyBtnLocator = By.xpath("//div[contains(@class, 'apply-now-button')]/a[1]");
         waitUntilElementVisible(applyBtnLocator);
         WebElement linkBtn = getDriver().findElement(applyBtnLocator);
@@ -168,24 +166,24 @@ public class PLSubmitSteps extends AbstractSteps {
     }
 
     @When("Verify PL Funnel Page of applied partner")
-    public void verifyPLFunnelPageOfAppliedPartner() throws PendingException {
+    public void verifyPLFunnelPageOfAppliedPartner() {
         assertNotNull(getPartnerDataId());
         assertURL(getBaseUrl() + URLSlugs.PL_DETAILS_PRODUCT + getPartnerDataId());
     }
 
     @Then("Verify PL application success page")
-    public void verifyPLApplicationSuccessPage() throws PendingException {
+    public void verifyPLApplicationSuccessPage() {
         verifyPageUrl(URLSlugs.PL_SUCCESS, SeleniumUtil.VerifyMethod.HARD);
     }
 
     @When("Click Compare Other Product on success page")
-    public void clickCompareOtherProductOnSuccessPage() throws PendingException {
+    public void clickCompareOtherProductOnSuccessPage() {
         clickElementByLocator(By.xpath("//span[.='Compare Other Products']"));
         waitUntilFinishRedirectToURL(getBaseUrl() + URLSlugs.PL_RESULT);
     }
 
     @When("Verify {string} detail product page appearance")
-    public void verifyDetailProductPage(String loanName) throws PendingException {
+    public void verifyDetailProductPage(String loanName) {
         assertNotNull(getProductPageUrl());
 
         List<String> tabHandles = new ArrayList<>(getDriver().getWindowHandles());
@@ -194,16 +192,17 @@ public class PLSubmitSteps extends AbstractSteps {
         assertURL(getProductPageUrl());
         By applyBtnLocator = By.xpath("//div[contains(@class, 'apply-now-button')]/a[1]");
         waitUntilElementVisible(applyBtnLocator);
-        assertEquals(loanNameToIDMap.get(loanName), getDriver().findElement(applyBtnLocator).getAttribute("data-id"));
+        // PERUBAHAN: Urutan parameter assertEquals diganti menjadi (actual, expected)
+        assertEquals(getDriver().findElement(applyBtnLocator).getAttribute("data-id"), loanNameToIDMap.get(loanName));
     }
 
     @When("Click Apply Now on detail product page")
-    public void clickApplyNowOnPartnerPage() throws PendingException {
+    public void clickApplyNowOnPartnerPage() {
         clickElementByLocator(By.xpath("//div[contains(@class, 'apply-now-button')]/a[1]"));
     }
 
     @When("Click Edit Your Details link in PL results page")
-    public void clickEditDetailLink() throws PendingException {
+    public void clickEditDetailLink() {
         if (isMobile()) {
             plFunnelPage.plFilterIconMobile.click();
             waitUntilElementClickable(plFunnelPage.plEditDetailsLinkMobile);
@@ -213,20 +212,22 @@ public class PLSubmitSteps extends AbstractSteps {
         }
     }
     @Then("Get Results button in PL Funnel Page is disabled")
-    public void getResultsButtonInPLFunnelPageIsDisabled() throws PendingException {
+    public void getResultsButtonInPLFunnelPageIsDisabled() {
         assertFalse(plFunnelPage.plFunnelSubmitButton.isEnabled());
     }
 
     @Then("Below minimum amount input is autocorrected with {string} as the minimum loan amount")
-    public void belowMinimumAmountIsAutocorrected(String minAmount) throws PendingException {
+    public void belowMinimumAmountIsAutocorrected(String minAmount) {
         String loanAmountInput = plFunnelPage.plFunnelLoanAmountField.getAttribute("value");
-        assertEquals(minAmount, loanAmountInput);
+        // PERUBAHAN: Urutan parameter assertEquals diganti menjadi (actual, expected)
+        assertEquals(loanAmountInput, minAmount);
     }
 
     @Then("Above maximum amount input is autocorrected with {string} as the maximum loan amount")
-    public void aboveMaximumAmountIsAutocorrected(String maxAmount) throws PendingException {
+    public void aboveMaximumAmountIsAutocorrected(String maxAmount) {
         String loanAmountInput = plFunnelPage.plFunnelLoanAmountField.getAttribute("value");
-        assertEquals(maxAmount, loanAmountInput);
+        // PERUBAHAN: Urutan parameter assertEquals diganti menjadi (actual, expected)
+        assertEquals(loanAmountInput, maxAmount);
     }
 
     @Then("Loan tenure {string} is selected")
@@ -237,8 +238,8 @@ public class PLSubmitSteps extends AbstractSteps {
     @And("Employment tenure {string} is selected")
     public void employmentTenureIsSelected(String employmentTenure) {
         WebElement selectedOption = getDriver().findElement(By.xpath(("//*[@id='current_job']//label[@class='btn btn-default btn-job' and text() = '" + employmentTenure + "']/preceding-sibling::input")));
-        assertTrue("Option should be selected but it was not", selectedOption.isSelected());
-
+        // PERUBAHAN: Urutan parameter assertTrue diganti menjadi (kondisi, pesan)
+        assertTrue(selectedOption.isSelected(), "Option should be selected but it was not");
     }
 
     @And("Employment status {string} is selected")
@@ -260,10 +261,12 @@ public class PLSubmitSteps extends AbstractSteps {
     public void activeCardStatusIsSelected(String activeCardStatus) {
         if (globalManager.display == DisplayType.MOBILE) {
             WebElement answerMobile = getDriver().findElement(By.xpath("//div[@id='step4_mb']//label[contains(.,'" + activeCardStatus + "')]/preceding-sibling::input"));
-            assertTrue("Option should be selected but it was not", answerMobile.isSelected());
+            // PERUBAHAN: Urutan parameter assertTrue diganti menjadi (kondisi, pesan)
+            assertTrue(answerMobile.isSelected(), "Option should be selected but it was not");
         } else {
             WebElement answerDesktop = getDriver().findElement(By.xpath("//*[@id='step4']//label[contains(@data-selector-input,'active_cc_status') and contains(.,'" + activeCardStatus + "')]/preceding-sibling::input"));
-            assertTrue("Option should be selected but it was not", answerDesktop.isSelected());
+            // PERUBAHAN: Urutan parameter assertTrue diganti menjadi (kondisi, pesan)
+            assertTrue(answerDesktop.isSelected(), "Option should be selected but it was not");
         }
     }
 }

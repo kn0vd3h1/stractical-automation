@@ -1,7 +1,6 @@
 package pageobjects.my;
 
 import enums.DisplayType;
-import org.checkerframework.checker.nullness.compatqual.NullableDecl;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.CacheLookup;

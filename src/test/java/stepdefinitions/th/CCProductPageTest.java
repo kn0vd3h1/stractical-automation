@@ -3,13 +3,12 @@ package stepdefinitions.th;
 import enums.DisplayType;
 import globalmanagers.URLSlugs;
 import io.cucumber.datatable.DataTable;
-import io.cucumber.java.PendingException;
+// import io.cucumber.java.PendingException; // <-- HAPUS IMPORT INI
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
-import org.checkerframework.checker.nullness.compatqual.NullableDecl;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -27,7 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import static org.junit.Assert.*;
+import static org.testng.Assert.*;
 
 @Slf4j
 public class CCProductPageTest extends AbstractSteps {
@@ -45,46 +44,46 @@ public class CCProductPageTest extends AbstractSteps {
     private AtomicInteger indexOfCurrentlyDisplayedRelatedProduct;
 
     @Given("Open moneyguru Credit Card page {string}")
-    public void openMoneyguruCreditCardPage(String url) throws PendingException {
+    public void openMoneyguruCreditCardPage(String url) {
         setModHeaderExtension();
         navigateInto(getBaseUrl() + url);
     }
 
     @Given("Open Credit Card Partner page {string}")
-    public void openCreditCardPartnerPage(String url) throws PendingException {
+    public void openCreditCardPartnerPage(String url) {
         setModHeaderExtension();
         navigateInto(getBaseUrl() + url);
     }
 
     @Given("Open the Credit Card Product page standalone version")
-    public void openTheCreditCardProductPageStandaloneVersion() throws PendingException {
+    public void openTheCreditCardProductPageStandaloneVersion() {
         navigateInto("https://www.moneyguru.co.th/credit-card/product/citibank/citi-ready-credit/?version=standalone");
     }
 
     @Given("Open the Credit Card Product page augmented version")
-    public void openTheCreditCardProductPageAugmentedVersion() throws PendingException {
+    public void openTheCreditCardProductPageAugmentedVersion() {
         navigateInto("https://www.moneyguru.co.th/credit-card/product/citibank/citi-ready-credit/?version=augmented");
     }
 
     @Given("Open the Credit Card Product page in standalone version {string}")
-    public void openTheCreditCardProductPageInStandaloneVersion(String url) throws PendingException {
+    public void openTheCreditCardProductPageInStandaloneVersion(String url) {
         setModHeaderExtension();
         navigateInto(getBaseUrl() + url);
     }
 
     @Given("Open the Credit Card Product page in augmented version {string}")
-    public void openTheCreditCardProductPageInAugmentedVersion(String url) throws PendingException {
+    public void openTheCreditCardProductPageInAugmentedVersion(String url) {
         navigateInto(getBaseUrl() + url);
     }
 
     @Given("Open the Credit Card Product page {string}")
-    public void openTheCreditCardProductPage(String url) throws PendingException {
+    public void openTheCreditCardProductPage(String url) {
         setModHeaderExtension();
         navigateInto(getBaseUrl() + url);
     }
 
     @When("Click on any Product Name")
-    public void clickOnAnyProductName() throws PendingException {
+    public void clickOnAnyProductName() {
         clickElement(ccResultPage.getAnyProductName());
         //clicking will trigger new tab
         seleniumUtil.waitFor(ExpectedConditions.numberOfWindowsToBe(2));
@@ -92,7 +91,7 @@ public class CCProductPageTest extends AbstractSteps {
     }
 
     @When("Click on any Product Image")
-    public void clickOnAnyProductImage() throws PendingException {
+    public void clickOnAnyProductImage() {
         clickElement(ccPartnerPage.getAnyProductImage());
         //clicking will trigger new tab
         seleniumUtil.waitFor(ExpectedConditions.numberOfWindowsToBe(2));
@@ -100,17 +99,17 @@ public class CCProductPageTest extends AbstractSteps {
     }
 
     @When("Click on Apply CTA")
-    public void clickOnApplyCTA() throws PendingException {
+    public void clickOnApplyCTA() {
         clickElement(ccPartnerPage.applyBtn);
     }
 
     @When("Scroll down until apply button bar appears")
-    public void scrollDownUntilStickyBarAppears() throws PendingException {
+    public void scrollDownUntilStickyBarAppears() {
         scrollElementToMiddle(ccPartnerPage.productImage);
     }
 
     @When("Scroll down into Special Promotion section")
-    public void scrollDownIntoSpecialPromotionSection() throws PendingException {
+    public void scrollDownIntoSpecialPromotionSection() {
         scrollElementToMiddle(ccPartnerPage.specialPromotionSection);
         seleniumUtil.waitUntilElementAppearOnViewPort(ccPartnerPage.specialPromotionSection, false);
         seleniumUtil.scrollElementToBelowElement(ccPartnerPage.specialPromotionTitle, ccPartnerPage.stickyNavBar);
@@ -119,27 +118,27 @@ public class CCProductPageTest extends AbstractSteps {
     }
 
     @When("Hover pointer into Credit Card Image")
-    public void hoverPointerIntoCreditCardProviderLogo() throws PendingException {
+    public void hoverPointerIntoCreditCardProviderLogo() {
         seleniumUtil.hoverToElement(ccPartnerPage.providerLogo);
     }
 
     @When("Click Credit Card Information tab")
-    public void clickCreditCardInformationTab() throws PendingException {
+    public void clickCreditCardInformationTab() {
         clickOnNavbarTab(ccPartnerPage.stickyNavBarCCInfo, ccPartnerPage.productSummmaryView);
     }
 
     @When("Click Credit Card applicant Qualifications tab")
-    public void clickCreditCardApplicantQualificationsTab() throws PendingException {
+    public void clickCreditCardApplicantQualificationsTab() {
         clickOnNavbarTab(ccPartnerPage.stickyNavBarQualification, ccPartnerPage.productEligibilityView);
     }
 
     @When("Click Fees & Expenses tab")
-    public void clickFeesExpensesTab() throws PendingException {
+    public void clickFeesExpensesTab() {
         clickOnNavbarTab(ccPartnerPage.stickyNavBarFeeExpense, ccPartnerPage.productFeeAndExpenseView);
     }
 
     @When("Click Frequently asked questions tab")
-    public void clickFrequentlyAskedQuestionsTab() throws PendingException {
+    public void clickFrequentlyAskedQuestionsTab() {
         clickOnNavbarTab(ccPartnerPage.stickyNavBarFAQ, ccPartnerPage.productFAQView);
     }
 
@@ -149,13 +148,13 @@ public class CCProductPageTest extends AbstractSteps {
     }
 
     @When("Scroll into Other credit cards you might be interested in")
-    public void scrollIntoOtherCreditCardsYouMightBeInterestedIn() throws PendingException {
+    public void scrollIntoOtherCreditCardsYouMightBeInterestedIn() {
         scrollElementToMiddle(ccPartnerPage.otherCCView);
         seleniumUtil.waitUntilElementAppearOnViewPort(ccPartnerPage.otherCCView, false);
     }
 
     @When("Clicks any related product box")
-    public void clicksAnyRelatedProductBox() throws PendingException {
+    public void clicksAnyRelatedProductBox() {
         //click on title
         WebElement titleProduct = ccPartnerPage.getAnyRelatedProduct()
                 .findElement(By.xpath(".//p[@class = 'text-primary related-text-title']"));
@@ -181,17 +180,17 @@ public class CCProductPageTest extends AbstractSteps {
     }
 
     @When("Scroll into Follow us section")
-    public void scrollIntoFollowUsSection() throws PendingException {
+    public void scrollIntoFollowUsSection() {
         scrollIntoView(ccPartnerPage.followUsView);
     }
 
     @When("Input email with the invalid email format {string}")
-    public void inputEmailWithTheInvalidEmailFormat(String emailAddress) throws PendingException {
+    public void inputEmailWithTheInvalidEmailFormat(String emailAddress) {
         inputSubscribeEmail(emailAddress);
     }
 
     @When("Input email with the valid email format {string}")
-    public void inputEmailWithTheValidEmailFormat(String emailAddress) throws PendingException {
+    public void inputEmailWithTheValidEmailFormat(String emailAddress) {
         inputSubscribeEmail(emailAddress);
     }
 
@@ -204,32 +203,32 @@ public class CCProductPageTest extends AbstractSteps {
     }
 
     @When("Hover over the the Free to apply CTA")
-    public void hoverOverTheTheFreeToApplyCTA() throws PendingException {
+    public void hoverOverTheTheFreeToApplyCTA() {
         seleniumUtil.hoverToElement(ccPartnerPage.getSubscribeBtn());
         waitUntilElementVisible(ccPartnerPage.getSubscribeValidationPopup());
     }
 
     @When("Click on Free to apply CTA")
-    public void clickOnFreeToApplyCTA() throws PendingException {
+    public void clickOnFreeToApplyCTA() {
         clickElement(ccPartnerPage.getSubscribeBtn());
     }
 
     @Then("Verify the augmented version shown in the url")
-    public void verifyTheAugmentedVersionShownInTheUrl() throws PendingException {
+    public void verifyTheAugmentedVersionShownInTheUrl() {
         verifyPageVersionInTheUrl("credit-card");
     }
 
     @Then("Verify the standalone version shown in the url")
-    public void verifyTheStandaloneVersionShownInTheUrl() throws PendingException {
+    public void verifyTheStandaloneVersionShownInTheUrl() {
         verifyPageVersionInTheUrl("credit-card");
     }
 
-    private void verifyPageVersionInTheUrl(String urlSlug) throws PendingException {
+    private void verifyPageVersionInTheUrl(String urlSlug) {
         seleniumUtil.verifyPageUrl(urlSlug, SeleniumUtil.VerifyMethod.SOFT);
     }
 
     @Then("Verify the Personal Information Form is displayed")
-    public void verifyThePersonalInformationFormIsDisplayed() throws PendingException {
+    public void verifyThePersonalInformationFormIsDisplayed() {
         seleniumUtil.waitFor(ExpectedConditions.numberOfWindowsToBe(2));
 
         swithToWindow(0);
@@ -237,11 +236,11 @@ public class CCProductPageTest extends AbstractSteps {
     }
 
     @Then("Verify the following special promotion detail:")
-    public void verifyTheFollowingSpecialPromotionDetail(DataTable dataTable) throws PendingException {
+    public void verifyTheFollowingSpecialPromotionDetail(DataTable dataTable) {
         dataTable.asList().forEach(detail -> {
             switch (detail) {
                 case "Headings: \"Special Promotion\"":
-                    assertEquals("โปรโมชั่นพิเศษ", ccPartnerPage.specialPromotionTitle.getText());
+                    assertEquals(ccPartnerPage.specialPromotionTitle.getText(), "โปรโมชั่นพิเศษ");
                     break;
                 case "Promotion Banner":
                     assertTrue(ccPartnerPage.promotionBannerView.isDisplayed());
@@ -258,13 +257,13 @@ public class CCProductPageTest extends AbstractSteps {
         });
     }
 
-    private void scrollIntoView(WebElement sectionView) throws PendingException {
+    private void scrollIntoView(WebElement sectionView) {
         scrollElementToMiddle(sectionView);
         seleniumUtil.waitUntilElementAppearOnViewPort(sectionView, false);
     }
 
     @Then("Verify The following Product Detail Credit card Information are displayed correctly:")
-    public void verifyTheFollowingProductDetailCreditCardInformationAreDisplayedCorrectly(DataTable dataTable) throws PendingException {
+    public void verifyTheFollowingProductDetailCreditCardInformationAreDisplayedCorrectly(DataTable dataTable) {
         dataTable.asList().forEach(information -> {
             switch (information) {
                 case "Product description title":
@@ -290,12 +289,12 @@ public class CCProductPageTest extends AbstractSteps {
     }
 
     @Then("Verify the Detail content on sticky bar is displayed")
-    public void verifyTheDetailContentOnStickyBarIsDisplayed() throws PendingException {
+    public void verifyTheDetailContentOnStickyBarIsDisplayed() {
         assertTrue(ccPartnerPage.stickyNavBar.isDisplayed());
     }
 
     @Then("Verify The following Details sticky content are displayed correctly:")
-    public void verifyTheFollowingDetailsStickyContentAreDisplayedCorrectly(DataTable dataTable) throws PendingException {
+    public void verifyTheFollowingDetailsStickyContentAreDisplayedCorrectly(DataTable dataTable) {
         dataTable.asList().forEach(content -> {
             switch (content) {
                 case "Credit Card Information tab Section":
@@ -321,22 +320,22 @@ public class CCProductPageTest extends AbstractSteps {
     }
 
     @Then("Verify should be navigated to Credit Card Information section")
-    public void verifyShouldBeNavigatedToCreditCardInformationSection() throws PendingException {
+    public void verifyShouldBeNavigatedToCreditCardInformationSection() {
         verifyNavigatedInto(ccPartnerPage.productSummmaryView);
     }
 
     @Then("Verify should be navigated to Credit Card applicant Qualifications section")
-    public void verifyShouldBeNavigatedToCreditCardApplicantQualificationsSection() throws PendingException {
+    public void verifyShouldBeNavigatedToCreditCardApplicantQualificationsSection() {
         verifyNavigatedInto(ccPartnerPage.productEligibilityView);
     }
 
     @Then("Verify should be navigated to Fees & Expenses section")
-    public void verifyShouldBeNavigatedToFeesExpensesSection() throws PendingException {
+    public void verifyShouldBeNavigatedToFeesExpensesSection() {
         verifyNavigatedInto(ccPartnerPage.productFeeAndExpenseView);
     }
 
     @Then("Verify should be navigated to Frequently asked questions section")
-    public void verifyShouldBeNavigatedToFrequentlyAskedQuestionsSection() throws PendingException {
+    public void verifyShouldBeNavigatedToFrequentlyAskedQuestionsSection() {
         verifyNavigatedInto(ccPartnerPage.productFAQView);
     }
 
@@ -345,21 +344,21 @@ public class CCProductPageTest extends AbstractSteps {
     }
 
     @Then("Verify Credit Card Information as section titles is displayed")
-    public void verifyCreditCardInformationAsSectionTitlesIsDisplayed() throws PendingException {
+    public void verifyCreditCardInformationAsSectionTitlesIsDisplayed() {
         verifySectionTitleIsDisplayed(ccPartnerPage.productSummmaryView,
                 ccPartnerPage.productSummmaryView.findElement(By.xpath(".//h2[@class='title set-ml20']")),
                 "ข้อมูลบัตรเครดิต");
     }
 
     @Then("Verify Property as section title is displayed")
-    public void verifyPropertyAsSectionTitleIsDisplayed() throws PendingException {
+    public void verifyPropertyAsSectionTitleIsDisplayed() {
         verifySectionTitleIsDisplayed(ccPartnerPage.productEligibilityView,
                 ccPartnerPage.productEligibilityView.findElement(By.xpath(".//span[@class='accord-title']")),
                 "คุณสมบัติ");
     }
 
     @Then("Verify Fees & Expenses as section titles is displayed")
-    public void verifyFeesExpensesAsSectionTitlesIsDisplayed() throws PendingException {
+    public void verifyFeesExpensesAsSectionTitlesIsDisplayed() {
         verifySectionTitleIsDisplayed(ccPartnerPage.productFeeAndExpenseView,
                 ccPartnerPage.productFeeAndExpenseView.findElement(By.xpath(".//span[@class='accord-title']")),
                 "ค่าธรรมเนียมและค่าใช้จ่าย");
@@ -375,11 +374,11 @@ public class CCProductPageTest extends AbstractSteps {
     private void verifySectionTitleIsDisplayed(WebElement sectionView, WebElement titleElement, String titleText) {
         assertTrue(sectionView.isDisplayed());
         assertTrue(titleElement.isDisplayed());
-        assertEquals(titleText, titleElement.getText());
+        assertEquals(titleElement.getText(), titleText);
     }
 
     @Then("Verify The following Details Credit Card Information :")
-    public void verifyTheFollowingDetailsCreditCardInformation(DataTable dataTable) throws PendingException {
+    public void verifyTheFollowingDetailsCreditCardInformation(DataTable dataTable) {
         dataTable.asList().forEach(content -> {
             switch (content) {
                 case "Information Title":
@@ -393,7 +392,7 @@ public class CCProductPageTest extends AbstractSteps {
     }
 
     @Then("Verify The following Details Credit Card applicant Qualifications:")
-    public void verifyTheFollowingDetailsCreditCardApplicantQualifications(DataTable dataTable) throws PendingException {
+    public void verifyTheFollowingDetailsCreditCardApplicantQualifications(DataTable dataTable) {
         assertFalse(ccPartnerPage.eligibilityTableRows.isEmpty());
         WebElement rowElem = null;
         String text = null;
@@ -421,13 +420,13 @@ public class CCProductPageTest extends AbstractSteps {
             WebElement textElem = rowElem.findElement(By.xpath(".//td[@class='product-summary-text-left']"));
             log.info("content: " + content + ", text: " + textElem.getText() + ", expected: " + text);
             assertTrue(textElem.isDisplayed());
-            assertEquals(text, textElem.getText());
+            assertEquals(textElem.getText(), text);
         }
 
     }
 
     @Then("Verify The following Details Fees & Expenses :")
-    public void verifyTheFollowingDetailsFeesExpenses(DataTable dataTable) throws PendingException {
+    public void verifyTheFollowingDetailsFeesExpenses(DataTable dataTable) {
         assertFalse(ccPartnerPage.feeExpenseTableRows.isEmpty());
         WebElement rowElem = null;
         String text = null;
@@ -469,12 +468,12 @@ public class CCProductPageTest extends AbstractSteps {
             if (contains)
                 assertTrue(textElem.getText().contains(text));
             else
-                assertEquals(text, textElem.getText().trim());
+                assertEquals(textElem.getText().trim(), text);
         }
     }
 
     @Then("Verify Question Title and Answer Description on Frequently asked questions")
-    public void verifyQuestionTitleAndAnswerDescriptionOnFrequentlyAskedQuestions() throws PendingException {
+    public void verifyQuestionTitleAndAnswerDescriptionOnFrequentlyAskedQuestions() {
         for (WebElement faq : ccPartnerPage.getFaqs()) {
             WebElement faqAccordionBtn = faq.findElement(By.xpath(".//button"));
             if (!faqAccordionBtn.getAttribute("class").contains("active")) {
@@ -489,7 +488,7 @@ public class CCProductPageTest extends AbstractSteps {
     }
 
     @Then("Verify for more related product option are displayed:")
-    public void verifyForMoreRelatedProductOptionAreDisplayed(DataTable dataTable) throws PendingException {
+    public void verifyForMoreRelatedProductOptionAreDisplayed(DataTable dataTable) {
         Map<String, String> thTextMap = Map.ofEntries(
                 Map.entry("Citi Grab Credit Card", "บัตรเครดิตซิตี้ แกร็บ"),
                 Map.entry("Citi Mercedes credit card", "บัตรเครดิตซิตี้ เมอร์เซเดส"),
@@ -521,7 +520,7 @@ public class CCProductPageTest extends AbstractSteps {
     }
 
     @Then("Verify the details on each related product box Product title, Minimum monthly income, Annual Fee")
-    public void verifyTheDetailsOnEachRelatedProductBoxProductTitleMinimumMonthlyIncomeAnnualFee() throws PendingException {
+    public void verifyTheDetailsOnEachRelatedProductBoxProductTitleMinimumMonthlyIncomeAnnualFee() {
         if (isMobile() && indexOfCurrentlyDisplayedRelatedProduct.get() != 0) {
             while (indexOfCurrentlyDisplayedRelatedProduct.get() != 0) {
                 int nextElementIndex = indexOfCurrentlyDisplayedRelatedProduct.updateAndGet(index -> (index + 1) % ccPartnerPage.getRelatedProducts().size());
@@ -556,7 +555,7 @@ public class CCProductPageTest extends AbstractSteps {
     }
 
     @Then("Verify it can navigate properly to the related product page when clicking on it")
-    public void verifyItCanNavigateProperlyToTheRelatedProductPageWhenClickingOnIt() throws PendingException {
+    public void verifyItCanNavigateProperlyToTheRelatedProductPageWhenClickingOnIt() {
         if (pageData.getCustomData(PRODUCT_PAGE_URL) == null) {
             //url target has GET params (marked by ?)
             String[] urlSegments = getDriver().getCurrentUrl().split("\\?", 2);
@@ -567,18 +566,18 @@ public class CCProductPageTest extends AbstractSteps {
     }
 
     @Then("Verify Please enter a valid email address message is displayed")
-    public void verifyPleaseEnterAValidEmailAddressMessageIsDisplayed() throws PendingException {
-        assertEquals("กรุณาใส่อีเมล์ให้ถูกต้อง", ccPartnerPage.getSubscribeValidationText().getText());
+    public void verifyPleaseEnterAValidEmailAddressMessageIsDisplayed() {
+        assertEquals(ccPartnerPage.getSubscribeValidationText().getText(), "กรุณาใส่อีเมล์ให้ถูกต้อง");
     }
 
     @Then("Verify {string} message is displayed")
-    public void verifyMessageIsDisplayed(String subscribeMessage) throws PendingException {
-        assertEquals(subscribeMessage, ccPartnerPage.getSubscribeValidationText().getText());
+    public void verifyMessageIsDisplayed(String subscribeMessage) {
+        assertEquals(ccPartnerPage.getSubscribeValidationText().getText(), subscribeMessage);
     }
 
     @Then("Verify {string} message displayed after submit")
-    public void verifyMessageDisplayedAfterSubmit(String message) throws PendingException {
+    public void verifyMessageDisplayedAfterSubmit(String message) {
         seleniumUtil.waitFor(ExpectedConditions.textToBePresentInElement(ccPartnerPage.getSubscribeValidationText(), message));
-        assertEquals(message, ccPartnerPage.getSubscribeValidationText().getText());
+        assertEquals(ccPartnerPage.getSubscribeValidationText().getText(), message);
     }
 }

@@ -22,7 +22,7 @@ import utils.SeleniumUtil;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.Assert.*;
+import static org.testng.Assert.*;
 
 @Slf4j
 public class HomepageSteps extends AbstractSteps {

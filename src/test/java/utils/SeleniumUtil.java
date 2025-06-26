@@ -2,9 +2,7 @@ package utils;
 
 import globalmanagers.Constants;
 import globalmanagers.GlobalManager;
-import io.cucumber.java.PendingException;
 import io.cucumber.spring.ScenarioScope;
-import org.checkerframework.checker.nullness.compatqual.NullableDecl;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedCondition;
@@ -16,14 +14,19 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 
 import javax.mail.*;
-import java.io.IOException;
 import java.net.MalformedURLException;
 import java.nio.file.Paths;
-import java.sql.Timestamp;
-import java.util.*;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Properties;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertTrue;
+
 
 @Component
 @ScenarioScope
@@ -118,7 +121,7 @@ public class SeleniumUtil {
     }
 
     public void waitFor(ExpectedCondition<?> waitCondition, int timeoutInSecond) {
-        WebDriverWait wait = new WebDriverWait(getDriver(), timeoutInSecond);
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(timeoutInSecond));
         wait.until(waitCondition);
     }
 
@@ -159,8 +162,6 @@ public class SeleniumUtil {
         waitUntilElementVisible(locator);
         waitUntilElementClickable(locator);
         getDriver().findElement(locator).click();
-//        Actions actions = new Actions(driver);
-//        actions.moveToElement(element).click().build().perform();
     }
 
     public void clickElementByLocatorUsingScript(By locator) {
@@ -184,13 +185,13 @@ public class SeleniumUtil {
         waitUntilElementVisible(cbLocator);
         WebElement checkbox = getDriver().findElement(cbLocator);
         if (checkbox.isSelected() != check)
-            checkbox.click(); //this is to make checkbox state (check/unchecked) equal to @param check
+            checkbox.click();
     }
 
     public void checkCheckBoxElement(WebElement checkbox, boolean check) {
         waitUntilElementVisible(checkbox);
         if (checkbox.isSelected() != check)
-            checkbox.click(); //this is to make checkbox state (check/unchecked) equal to @param check
+            checkbox.click();
     }
 
     public void enterInputWithTextByLocator(String text, By locator, boolean usingJavascript, boolean ensureElementTextEqual) {
@@ -227,7 +228,6 @@ public class SeleniumUtil {
         waitUntilElementVisible(element);
         waitUntilElementClickable(element);
         Select aDropdown = new Select(element);
-        //wait until dropdownvalue get populated
         waitFor((ExpectedCondition<Boolean>) webDriver -> aDropdown.getOptions().size() > numOfElementMoreThan);
 
         aDropdown.selectByVisibleText(text);
@@ -268,17 +268,10 @@ public class SeleniumUtil {
         jse.executeScript("arguments[0].scrollIntoView({behavior: 'smooth', block: 'nearest'})", element);
     }
 
-    /**
-     * @param element1 is upper bound
-     * @param element2 is lower bound
-     * @param yOffset  is distance between element1 and element2 to be considered as close
-     */
     public void waitUntilElementsGetCloseWithSpecificYOffset(WebElement element1, WebElement element2, int yOffset) {
         waitFor(new ExpectedCondition<Boolean>() {
-
-            @NullableDecl
             @Override
-            public Boolean apply(@NullableDecl WebDriver driver) {
+            public Boolean apply(WebDriver driver) {
                 String script = "var headerBottom = arguments[0].getBoundingClientRect().bottom;"
                         + "var elementY = arguments[1].getBoundingClientRect().y;"
                         + "return Math.abs(elementY - headerBottom) < " + yOffset + ";";
@@ -291,10 +284,8 @@ public class SeleniumUtil {
     public void waitUntilElementsGetScrolledToMiddle(WebElement element) {
         final int toleration = 20;
         waitFor(new ExpectedCondition<Boolean>() {
-
-            @NullableDecl
             @Override
-            public Boolean apply(@NullableDecl WebDriver driver) {
+            public Boolean apply(WebDriver driver) {
                 String script = "var viewPortHeight = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);"
                         + "var elementY = arguments[0].getBoundingClientRect().y;"
                         + "return elementY <= (viewPortHeight/2)+" + toleration + ";";
@@ -314,10 +305,8 @@ public class SeleniumUtil {
 
     public void waitUntilElementAppearOnViewPort(WebElement element, boolean asAWhole, int topOffset) {
         waitFor(new ExpectedCondition<Boolean>() {
-
-            @NullableDecl
             @Override
-            public Boolean apply(@NullableDecl WebDriver driver) {
+            public Boolean apply(WebDriver driver) {
                 return isElementVisibleOnViewPort(element, asAWhole, topOffset);
             }
         });
@@ -332,30 +321,20 @@ public class SeleniumUtil {
     }
 
     public boolean isElementVisibleOnViewPort(WebElement element, boolean asAWhole, int topOffset) {
-        /**
-         + "console.log('rect.top: '+ rect.top); "
-         + "console.log('rect.left: '+ rect.left); "
-         + "console.log('rect.bottom: '+ rect.bottom); "
-         + "console.log('rect.right: '+ rect.right);"
-         + "console.log('window.innerHeight: '+ window.innerHeight);"
-         + "console.log('window.innerWidth: '+ window.innerWidth);"
-         + "console.log('document.documentElement.clientHeight: '+ document.documentElement.clientHeight);"
-         + "console.log('document.documentElement.clientWidth: '+ document.documentElement.clientWidth);";
-         */
         String asAWholeScript = "var rect = arguments[0].getBoundingClientRect(); "
                 + "return (" +
                 "        rect.top >= " + topOffset + " &&" +
                 "        rect.left >= 0 &&" +
-                "        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) && " + /* or $(window).height() */
-                "        rect.right <= (window.innerWidth || document.documentElement.clientWidth) " + /* or $(window).width() */
+                "        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) && " +
+                "        rect.right <= (window.innerWidth || document.documentElement.clientWidth) " +
                 "  );";
 
         String partialScript = "var rect = arguments[0].getBoundingClientRect();"
                 + "return (" +
                 "        (rect.top >= 0 &&" +
                 "        rect.left >= 0 ) || " +
-                "        (rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) && " + /* or $(window).height() */
-                "        rect.right <= (window.innerWidth || document.documentElement.clientWidth)) " + /* or $(window).width() */
+                "        (rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) && " +
+                "        rect.right <= (window.innerWidth || document.documentElement.clientWidth)) " +
                 "  );";
 
         return (Boolean) ((JavascriptExecutor) getDriver()).executeScript(asAWhole ? asAWholeScript : partialScript, element);
@@ -368,10 +347,8 @@ public class SeleniumUtil {
             return;
 
         waitFor(new ExpectedCondition<Boolean>() {
-
-            @NullableDecl
             @Override
-            public Boolean apply(@NullableDecl WebDriver driver) {
+            public Boolean apply(WebDriver driver) {
                 Boolean ajaxIsComplete = (Boolean) (((JavascriptExecutor) getDriver())
                         .executeScript("return jQuery.active == 0"));
 
@@ -383,7 +360,7 @@ public class SeleniumUtil {
 
     public void assertURL(String url) {
         System.out.println("asserting current url: " + getDriver().getCurrentUrl() + " with: " + url);
-        assertEquals(url, getDriver().getCurrentUrl());
+        assertEquals(getDriver().getCurrentUrl(), url);
     }
 
     public void assertURLWithRegex(String regex) {
@@ -395,19 +372,13 @@ public class SeleniumUtil {
     }
 
     public void assertURLIgnoringHashtag(String url) {
-        assertEquals(StringUtil.getUrlWithoutHashtag(url), StringUtil.getUrlWithoutHashtag(getDriver().getCurrentUrl()));
+        assertEquals(StringUtil.getUrlWithoutHashtag(getDriver().getCurrentUrl()), StringUtil.getUrlWithoutHashtag(url));
     }
 
     public boolean elementExist(By locator) {
         return getDriver().findElements(locator).size() != 0;
     }
 
-    /**
-     * This method only used to check whether one element text content satisfy text requirement
-     *
-     * @param elementContentMap is supply of any possibility locator and its text content for one certain element
-     *                          This nature is made due to there's a possibility that a single (to be tested) element might appear with more than one locator strategy
-     */
     public void verifyElementContent(Map<By, String> elementContentMap) {
         Iterator<Map.Entry<By, String>> it = elementContentMap.entrySet().iterator();
         boolean elementExist = false;
@@ -415,7 +386,7 @@ public class SeleniumUtil {
             Map.Entry<By, String> pair = it.next();
             if (elementExist(pair.getKey())) {
                 elementExist = true;
-                assertEquals(pair.getValue(), getDriver().findElement(pair.getKey()).getText().trim());
+                assertEquals(getDriver().findElement(pair.getKey()).getText().trim(), pair.getValue());
             }
         }
     }
@@ -436,7 +407,6 @@ public class SeleniumUtil {
         return getDriver().findElements(locator);
     }
 
-    //0-based index
     public void swithToWindow(int indexOfwindow) {
         List<String> windowHandles = new ArrayList<>(getDriver().getWindowHandles());
         getDriver().switchTo().window(windowHandles.get(indexOfwindow));
@@ -474,7 +444,7 @@ public class SeleniumUtil {
         sessionStorage.clearSessionStorage();
     }
 
-    public void closesTheTab() throws PendingException {
+    public void closesTheTab() {
         JavascriptExecutor jse = (JavascriptExecutor) getDriver();
         jse.executeScript("window.open()");
         ArrayList<String> tabs = new ArrayList<>(getDriver().getWindowHandles());
@@ -483,14 +453,13 @@ public class SeleniumUtil {
         getDriver().switchTo().window(secondTabId);
     }
 
-    public void removeCache() throws PendingException {
+    public void removeCache() {
         sessionStorage.clearSessionStorage();
         getDriver().manage().deleteAllCookies();
         JavascriptExecutor jse = (JavascriptExecutor) getDriver();
         getDriver().get("chrome://settings/clearBrowserData");
         WebElement clearData =  (WebElement) jse.executeScript("return document.querySelector('body > settings-ui').shadowRoot.querySelector('#main').shadowRoot.querySelector('settings-basic-page').shadowRoot.querySelector('#basicPage > settings-section:nth-child(8) > settings-privacy-page').shadowRoot.querySelector('settings-clear-browsing-data-dialog').shadowRoot.querySelector('#clearBrowsingDataConfirm')");
         ((JavascriptExecutor)getDriver()).executeScript("arguments[0].click();", clearData);
-
     }
 
     public boolean checkEmail(String email, String password, Date beforeSubmitDate) throws MessagingException {
@@ -500,40 +469,22 @@ public class SeleniumUtil {
 
     public void check(String user, String password, Date afterTime) {
         try {
-
-            // create properties
             Properties properties = new Properties();
-
             properties.put("mail.imap.host", "imap.gmail.com");
             properties.put("mail.imap.port", "993");
             properties.put("mail.imap.starttls.enable", "true");
             properties.put("mail.imap.ssl.trust", "imap.gmail.com");
 
             Session emailSession = Session.getDefaultInstance(properties);
-
-            // create the imap store object and connect to the imap server
             Store store = emailSession.getStore("imaps");
-
             store.connect("imap.gmail.com", user, password);
 
-            // create the inbox object and open it
             Folder inbox = store.getFolder("Inbox");
             inbox.open(Folder.READ_WRITE);
 
             int messageCount = inbox.getMessageCount();
-
             Message message2 = inbox.getMessage(messageCount);
             System.out.println(message2);
-//            boolean checkTime = message2.getReceivedDate().getTime() < afterTime.getTime();
-//            System.out.println("message2.getReceivedDate().getTime() " + message2.getReceivedDate().getTime());
-//            System.out.println("afterTime.getTime() " + afterTime.getTime());
-//            System.out.println("check true or false: " + checkTime);
-//            System.out.println("before Time " + afterTime);
-//            System.out.println("message2 " + message2.getSubject());
-//            System.out.println("getSentDate: " + message2.getSentDate());
-//            System.out.println("getReceivedDate: " + message2.getReceivedDate());
-//            System.out.println("From: " + message2.getFrom()[0]);
-//            System.out.println("Text: " + message2.getContent().toString());
 
             inbox.close(false);
             store.close();
@@ -546,5 +497,4 @@ public class SeleniumUtil {
             e.printStackTrace();
         }
     }
-
 }

@@ -6,7 +6,6 @@ import pageobjects.ph.ArticlePage;
 import pageobjects.ph.PHHomePage;
 import stepdefinitions.base.AbstractSteps;
 import utils.SeleniumUtil;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.extern.slf4j.Slf4j;
@@ -17,7 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.Map;
 
-import static org.junit.Assert.*;
+import static org.testng.Assert.*;
 
 @Slf4j
 public class ArticleTest extends AbstractSteps {
@@ -35,68 +34,68 @@ public class ArticleTest extends AbstractSteps {
     }
 
     @When("Click on All Articles dropdown option")
-    public void clickArticlesDropDownMenu() throws PendingException {
+    public void clickArticlesDropDownMenu() {
         clickOnHomepageMenu(phHomePage.articlesNavBarMenu, URLSlugs.ALL_ARTICLE);
     }
 
     // CI Article Category Redirection
     @When("Click on Car Insurance article category drop down option")
-    public void clickCIArticleCategoryOption() throws PendingException {
+    public void clickCIArticleCategoryOption() {
         clickOnHomepageMenuCategory(phHomePage.carInsuranceArticleCategory, URLSlugs.ARTICLE_CI);
     }
 
     // CC Article Category Redirection
     @When("Click on Credit Card article category drop down option")
-    public void clickCCArticleCategoryOption() throws PendingException {
+    public void clickCCArticleCategoryOption() {
         clickOnHomepageMenuCategory(phHomePage.creditCardArticleCategory, URLSlugs.ARTICLE_CC);
     }
 
     // PL Article Category Redirection
     @When("Click on Personal Loan article category drop down option")
-    public void clickPLArticleCategoryOption() throws PendingException {
+    public void clickPLArticleCategoryOption() {
         clickOnHomepageMenuCategory(phHomePage.personalLoanArticleCategory, URLSlugs.ARTICLE_PL);
     }
 
     // Personal Finance Article Category Redirection
     @When("Click on Personal Finance article category drop down option")
-    public void clickPersonalFinanceArticleCategoryOption() throws PendingException {
+    public void clickPersonalFinanceArticleCategoryOption() {
         clickOnHomepageMenuCategory(phHomePage.personalFinanceArticleCategory, URLSlugs.ARTICLE_PERSONAL_FINANCE);
     }
 
     // GDP Article Category Redirection
     @When("Click on Loans article category drop down option")
-    public void clickGDPArticleCategoryOption() throws PendingException {
+    public void clickGDPArticleCategoryOption() {
         clickOnHomepageMenuCategory(phHomePage.LoansArticleCategory, URLSlugs.LOANS);
     }
 
     // Government Services Category Redirection
     @When("Click on Government Services article category drop down option")
-    public void clickGovernmentArticleCategoryOption() throws PendingException {
+    public void clickGovernmentArticleCategoryOption() {
         clickOnHomepageMenuCategory(phHomePage.governmentArticleCategory, URLSlugs.ARTICLE_GOV_SERVICE);
     }
 
     // Lifestyle Article Category Redirection
     @When("Click on Lifestyle article category drop down option")
-    public void clickLifestyleArticleCategoryOption() throws PendingException {
+    public void clickLifestyleArticleCategoryOption() {
         clickOnHomepageMenuCategory(phHomePage.lifestyleArticleCategory, URLSlugs.ARTICLE_LIFESTYLE);
     }
 
     //open article by title
     @When("Click on any articles title form the article list")
-    public void clickOnAnyArticlesTitleFormTheArticleList() throws PendingException {
+    public void clickOnAnyArticlesTitleFormTheArticleList() {
         verifyArticleUrlAndWaitForArticleList();
         clickOnArticleTitle(articlePage.listData.get(0), true);
     }
 
     //open article by image
     @When("Click on any articles image form the article list")
-    public void clickOnAnyArticlesImageFormTheArticleList() throws PendingException {
+    public void clickOnAnyArticlesImageFormTheArticleList() {
         verifyArticleUrlAndWaitForArticleList();
         clickOnArticleTitle(articlePage.listData.get(0), false);
     }
 
     @Then("the All Articles page is displayed")
-    public void verifyArticlesPageIsDisplayed() throws PendingException {
+    public void verifyArticlesPageIsDisplayed() {
         //Verify Article Main Page is displayed
 
         checkForUrlAndVerifyArticleContent(Map.ofEntries(
@@ -106,7 +105,7 @@ public class ArticleTest extends AbstractSteps {
     }
 
     @Then("Verify Car Insurance article category page is displayed")
-    public void verifyCIArticleCategoryPage() throws PendingException {
+    public void verifyCIArticleCategoryPage() {
         //Verify CI article category page is displayed
 
         checkForUrlAndVerifyArticleContent(Map.ofEntries(
@@ -116,7 +115,7 @@ public class ArticleTest extends AbstractSteps {
     }
 
     @Then("Verify Credit Card article category page is displayed")
-    public void verifyCCArticleCategoryPage() throws PendingException {
+    public void verifyCCArticleCategoryPage() {
         //Verify CC article category page is displayed
 
         checkForUrlAndVerifyArticleContent(Map.ofEntries(
@@ -126,7 +125,7 @@ public class ArticleTest extends AbstractSteps {
     }
 
     @Then("Verify Personal Loan article category page is displayed")
-    public void verifyPLArticleCategoryPage() throws PendingException {
+    public void verifyPLArticleCategoryPage() {
         //Verify PL article category page is displayed
 
         checkForUrlAndVerifyArticleContent(Map.ofEntries(
@@ -136,7 +135,7 @@ public class ArticleTest extends AbstractSteps {
     }
 
     @Then("Verify Personal Finance article category page is displayed")
-    public void verifyPersonalFinanceArticleCategoryPage() throws PendingException {
+    public void verifyPersonalFinanceArticleCategoryPage() {
         //Verify Personal Finance article category page is displayed
 
         checkForUrlAndVerifyArticleContent(Map.ofEntries(
@@ -146,7 +145,7 @@ public class ArticleTest extends AbstractSteps {
     }
 
     @Then("Verify Loans article category page is displayed")
-    public void verifyGDPArticleCategoryPage() throws PendingException {
+    public void verifyGDPArticleCategoryPage() {
         //Verify Gadget Protect article category page is displayed
 
         checkForUrlAndVerifyArticleContent(Map.ofEntries(
@@ -156,7 +155,7 @@ public class ArticleTest extends AbstractSteps {
     }
 
     @Then("Verify Government Services article category page is displayed")
-    public void verifyGovernmentArticleCategoryPage() throws PendingException {
+    public void verifyGovernmentArticleCategoryPage() {
         //Verify Government Services article category page is displayed
 
         checkForUrlAndVerifyArticleContent(Map.ofEntries(
@@ -166,7 +165,7 @@ public class ArticleTest extends AbstractSteps {
     }
 
     @Then("Verify Lifestyle article category page is displayed")
-    public void verifyLifestyleArticleCategoryPage() throws PendingException {
+    public void verifyLifestyleArticleCategoryPage() {
         //Verify Lifestyle article category page is displayed
 
         checkForUrlAndVerifyArticleContent(Map.ofEntries(
@@ -176,7 +175,7 @@ public class ArticleTest extends AbstractSteps {
     }
 
     @Then("Verify article details page is displayed")
-    public void verifyArticleDetailsPageIsDisplayed() throws PendingException {
+    public void verifyArticleDetailsPageIsDisplayed() {
         assertNotNull(articleLink);
         assertNotNull(articleTitle);
         assertURL(articleLink);
@@ -205,7 +204,7 @@ public class ArticleTest extends AbstractSteps {
         assertURL(getBaseUrl() + URLSlugs.ALL_ARTICLE);
 
         waitUntilChildElementVisible(articlePage.listContainer, By.tagName("div"));
-        assertNotEquals("No article to click", 0, articlePage.listData.size());
+        assertNotEquals(0, articlePage.listData.size(), "No article to click");
     }
 
     private void selectArticleToOpenByElementPart(WebElement articleElement, WebElement articleElementPartToClick) {
