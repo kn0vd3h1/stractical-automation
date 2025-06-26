@@ -117,9 +117,9 @@ public class BariatricPageTest extends AbstractSteps {
 
     @Then("Verify the Bariatric page is displayed with title {string}")
     public void verifyTheBariatricPageIsDisplayedWithTitle(String title) throws PendingException {
-//        waitUntilElementVisible(bariatricPage.getSloganTitle());
-//        assertTrue(bariatricPage.getSloganTitle().isDisplayed());
-//        assertTrue(bariatricPage.getSloganTitle().getText().equalsIgnoreCase(title));
+        waitUntilElementVisible(bariatricPage.getSloganTitle());
+        assertTrue(bariatricPage.getSloganTitle().isDisplayed());
+        assertTrue(bariatricPage.getSloganTitle().getText().equalsIgnoreCase(title));
     }
 
     @Then("Verify the Thank you Message is displayed")

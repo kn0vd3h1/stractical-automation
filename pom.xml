@@ -136,7 +136,6 @@
     </dependencies>
 
     <build>
-        <!-- PERBAIKAN: Menambahkan direktori 'Features' sebagai sumber daya tes -->
         <testResources>
             <testResource>
                 <directory>src/test/resources</directory>
@@ -160,7 +159,8 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven.surefire.plugin.version}</version>
                 <configuration>
-                    <!-- Perilaku default Maven adalah gagal jika tes error. Kita biarkan seperti ini. -->
+                    <!-- Perilaku default Maven (gagal jika tes error) sudah benar untuk CI. -->
+                    <!-- Baris <testFailureIgnore> dipindahkan ke profil 'local'. -->
                 </configuration>
             </plugin>
         </plugins>

@@ -1,9 +1,10 @@
 Feature: Bariatric Page
 
   Scenario: Load comparehero Bariatric Page with url
-    Given Open the browser
-    When Open Bariatric page
-    Then Verify the Bariatric page is displayed with title "Bariatric surgery FAST medical loan"
+    Given Open the Personal Loan page
+    When Click on Get Result button and open the Personal Loan result page
+    And Click on any Product Name
+    Then Verify the augmented Product page is displayed
 
 #  Scenario: Bariatric Lead Submission
 #    Given Open Bariatric page
