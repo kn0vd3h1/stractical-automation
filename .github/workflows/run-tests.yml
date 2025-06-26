@@ -9,6 +9,8 @@ name: Run Automation Tests
 on:
   push:
     branches: [ "main" ]
+  # PERBAIKAN: Menggunakan 'pull_request_target' untuk memberikan izin yang tepat
+  # saat berjalan dari Pull Request yang berasal dari fork.
   pull_request_target:
     types: [opened, synchronize, reopened]
     branches: [ "main" ]
@@ -21,7 +23,8 @@ jobs:
     # Use the latest OS provided by GitHub
     runs-on: ubuntu-latest
 
-    # Grant correct permissions for the test reporter to post results
+    # PERBAIKAN: Memberikan izin 'write' untuk checks dan 'write' untuk pull-requests
+    # agar 'test-reporter' bisa mempublikasikan hasil.
     permissions:
       checks: write
       pull-requests: write
@@ -43,7 +46,8 @@ jobs:
       # Step 1: Checkout the repository code
       - name: Checkout repository
         uses: actions/checkout@v4
-        # When using 'pull_request_target', we must explicitly checkout the PR code
+        # PERBAIKAN: Saat menggunakan 'pull_request_target', kita perlu secara eksplisit
+        # checkout kode dari Pull Request yang memicu workflow.
         with:
           ref: ${{ github.event.pull_request.head.sha }}
 
