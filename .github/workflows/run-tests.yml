@@ -55,4 +55,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: html-report-${{ matrix.profile }}
-          path: test-output/SparkReport/
+          path: target/cucumber-reports/
+
+      - name: Upload Surefire XML Report (${{ matrix.profile }})
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-xml-${{ matrix.profile }}
+          path: target/surefire-reports/

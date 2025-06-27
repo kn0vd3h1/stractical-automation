@@ -121,7 +121,7 @@ public class SeleniumUtil {
     }
 
     public void waitFor(ExpectedCondition<?> waitCondition, int timeoutInSecond) {
-        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(timeoutInSecond));
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds((long) timeoutInSecond));
         wait.until(waitCondition);
     }
 

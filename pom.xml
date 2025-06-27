@@ -159,8 +159,14 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven.surefire.plugin.version}</version>
                 <configuration>
-                    <!-- Perilaku default Maven (gagal jika tes error) sudah benar untuk CI. -->
-                    <!-- Baris <testFailureIgnore> dipindahkan ke profil 'local'. -->
+                    <reportsDirectory>target/surefire-reports</reportsDirectory>
+                    <testFailureIgnore>false</testFailureIgnore>
+                    <failIfNoTests>true</failIfNoTests>
+                    <reportFormat>brief</reportFormat>
+                    <useFile>true</useFile>
+                    <systemPropertyVariables>
+                        <cucumber.plugin>html:target/cucumber-reports/cucumber.html,json:target/cucumber-reports/cucumber.json,com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:</cucumber.plugin>
+                    </systemPropertyVariables>
                 </configuration>
             </plugin>
         </plugins>
